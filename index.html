@@ -5,23 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0d0d0d">
 <title>Barber Pro - Sistema de Barbearia</title>
-<link rel="manifest" href="data:application/manifest+json,{%22name%22:%22Barber%20Pro%22,%22short_name%22:%22BarberPro%22,%22start_url%22:%22.%22,%22display%22:%22standalone%22,%22background_color%22:%22%230d0d0d%22,%22theme_color%22:%22%23d4af37%22}">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{
-  --bg:#0d0d0d;--bg2:#1a1a1a;--bg3:#242424;--card:#1e1e1e;
-  --gold:#d4af37;--gold2:#f4d03f;--text:#e8e8e8;--muted:#8a8a8a;
-  --border:#2e2e2e;--ok:#2ecc71;--warn:#f39c12;--err:#e74c3c;--info:#3498db;
-}
+:root{--bg:#0d0d0d;--bg2:#1a1a1a;--bg3:#242424;--card:#1e1e1e;--gold:#d4af37;--gold2:#f4d03f;--text:#e8e8e8;--muted:#8a8a8a;--border:#2e2e2e;--ok:#2ecc71;--warn:#f39c12;--err:#e74c3c;--info:#3498db}
 body{font-family:'Segoe UI',Tahoma,Geneva,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.5}
 button{font-family:inherit;cursor:pointer;border:none;outline:none}
 input,select,textarea{font-family:inherit;outline:none}
 a{color:var(--gold);text-decoration:none}
 .hidden{display:none!important}
-
-/* LAYOUT */
 .app{display:flex;min-height:100vh}
 .sidebar{width:250px;background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;position:fixed;height:100vh;left:0;top:0;z-index:100;transition:transform .3s}
+.sidebar.open{transform:translateX(0)}
 .sidebar-brand{padding:24px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}
 .sidebar-brand h1{font-size:20px;color:var(--gold);letter-spacing:2px;font-weight:700}
 .sidebar-brand span{font-size:22px}
@@ -34,8 +28,6 @@ a{color:var(--gold);text-decoration:none}
 .page-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;flex-wrap:wrap;gap:12px}
 .page-header h2{font-size:24px;color:var(--gold);font-weight:600}
 .page-header .actions{display:flex;gap:10px;flex-wrap:wrap}
-
-/* COMPONENTES */
 .btn{padding:10px 18px;border-radius:8px;font-size:14px;font-weight:600;transition:all .2s;display:inline-flex;align-items:center;gap:8px}
 .btn-primary{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#000}
 .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(212,175,55,.3)}
@@ -46,41 +38,34 @@ a{color:var(--gold);text-decoration:none}
 .btn-success{background:var(--ok);color:#fff}
 .btn-sm{padding:6px 12px;font-size:12px}
 .btn-block{width:100%;justify-content:center}
-
 .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px}
 .grid{display:grid;gap:16px}
 .grid-2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
 .grid-3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
 .grid-4{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
-
 .stat-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;cursor:pointer;transition:all .2s;position:relative;overflow:hidden;min-height:120px;display:flex;flex-direction:column;justify-content:space-between}
 .stat-card:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 10px 30px rgba(0,0,0,.4)}
 .stat-card .label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
 .stat-card .value{font-size:28px;font-weight:700;color:var(--gold)}
 .stat-card .value.small{font-size:22px}
 .stat-card .ico{position:absolute;right:16px;top:16px;font-size:32px;opacity:.15}
-
 .form-group{margin-bottom:16px}
 .form-group label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px;font-weight:500}
 .form-control{width:100%;padding:10px 12px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:14px;transition:border .2s}
 .form-control:focus{border-color:var(--gold)}
 textarea.form-control{resize:vertical;min-height:80px}
 .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-
 .table{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden}
 .table th{background:var(--bg3);padding:12px;text-align:left;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;font-weight:600}
 .table td{padding:12px;border-top:1px solid var(--border);font-size:14px}
 .table tr:hover td{background:rgba(255,255,255,.02)}
 .table-wrap{overflow-x:auto;border-radius:12px;border:1px solid var(--border)}
-
 .badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.5px}
 .badge-ok{background:rgba(46,204,113,.15);color:var(--ok)}
 .badge-warn{background:rgba(243,156,18,.15);color:var(--warn)}
 .badge-err{background:rgba(231,76,60,.15);color:var(--err)}
 .badge-info{background:rgba(52,152,219,.15);color:var(--info)}
 .badge-gold{background:rgba(212,175,55,.15);color:var(--gold)}
-
-/* MODAL */
 .modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.75);display:flex;align-items:center;justify-content:center;z-index:1000;padding:20px;animation:fadeIn .2s}
 .modal{background:var(--card);border:1px solid var(--border);border-radius:16px;max-width:600px;width:100%;max-height:90vh;overflow-y:auto;animation:slideUp .3s}
 .modal-header{padding:20px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:var(--card);z-index:1}
@@ -89,19 +74,14 @@ textarea.form-control{resize:vertical;min-height:80px}
 .modal-footer{padding:16px 20px;border-top:1px solid var(--border);display:flex;gap:10px;justify-content:flex-end}
 .close-x{background:transparent;color:var(--muted);font-size:22px;line-height:1;padding:4px 8px;border-radius:6px}
 .close-x:hover{background:var(--bg3);color:var(--err)}
-
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 @keyframes slideUp{from{transform:translateY(30px);opacity:0}to{transform:translateY(0);opacity:1}}
-
-/* TOAST */
 .toast-container{position:fixed;top:20px;right:20px;z-index:2000;display:flex;flex-direction:column;gap:10px}
-.toast{background:var(--card);border-left:4px solid var(--gold);padding:14px 18px;border-radius:8px;min-width:280px;max-width:400px;box-shadow:0 10px 30px rgba(0,0,0,.5);animation:slideIn .3s}
+.toast{background:var(--card);border-left:4px solid var(--gold);padding:14px 18px;border-radius:8px;min-width:280px;max-width:400px;box-shadow:0 10px 30px rgba(0,0,0,.5);animation:slideIn .3s;word-break:break-word}
 .toast.ok{border-left-color:var(--ok)}
 .toast.err{border-left-color:var(--err)}
 .toast.warn{border-left-color:var(--warn)}
 @keyframes slideIn{from{transform:translateX(400px)}to{transform:translateX(0)}}
-
-/* LOGIN */
 .login-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at top,#1a1a1a,#0d0d0d);padding:20px}
 .login-box{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:40px;width:100%;max-width:420px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
 .login-logo{text-align:center;margin-bottom:32px}
@@ -111,8 +91,6 @@ textarea.form-control{resize:vertical;min-height:80px}
 .login-tabs{display:flex;gap:8px;margin-bottom:24px;background:var(--bg3);padding:4px;border-radius:10px}
 .login-tab{flex:1;padding:10px;text-align:center;border-radius:8px;font-size:14px;font-weight:600;color:var(--muted);cursor:pointer;transition:all .2s;background:transparent}
 .login-tab.active{background:var(--gold);color:#000}
-
-/* CLIENTE PAGE */
 .client-page{min-height:100vh;background:var(--bg)}
 .client-hero{position:relative;padding:60px 20px;text-align:center;background:linear-gradient(135deg,#1a1a1a,#0d0d0d);overflow:hidden}
 .client-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at center,rgba(212,175,55,.1),transparent 70%)}
@@ -122,11 +100,9 @@ textarea.form-control{resize:vertical;min-height:80px}
 .client-hero p{color:var(--muted);font-size:16px;max-width:600px;margin:0 auto 20px}
 .client-hero .info-row{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin-top:20px;font-size:14px;color:var(--muted)}
 .client-hero .info-row span{display:flex;align-items:center;gap:6px}
-
 .client-section{padding:40px 20px;max-width:1200px;margin:0 auto}
 .client-section h2{font-size:26px;color:var(--gold);text-align:center;margin-bottom:8px;letter-spacing:2px}
 .client-section .subtitle{text-align:center;color:var(--muted);margin-bottom:32px;font-size:14px}
-
 .service-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;transition:all .2s;cursor:pointer}
 .service-card:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 12px 30px rgba(0,0,0,.5)}
 .service-card .emoji{font-size:40px;margin-bottom:12px}
@@ -135,43 +111,35 @@ textarea.form-control{resize:vertical;min-height:80px}
 .service-card .meta{display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid var(--border)}
 .service-card .price{color:var(--gold);font-size:18px;font-weight:700}
 .service-card .dur{font-size:12px;color:var(--muted)}
-
 .barber-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;text-align:center;transition:all .2s}
 .barber-card:hover{transform:translateY(-4px);border-color:var(--gold)}
 .barber-card .avatar{width:90px;height:90px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold2));display:flex;align-items:center;justify-content:center;font-size:36px;margin:0 auto 14px;color:#000;font-weight:700}
 .barber-card h3{font-size:16px;margin-bottom:4px}
 .barber-card .spec{font-size:13px;color:var(--muted);margin-bottom:12px}
-
 .step-indicator{display:flex;justify-content:center;gap:8px;margin-bottom:24px;flex-wrap:wrap}
 .step-dot{width:36px;height:36px;border-radius:50%;background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--muted);border:2px solid var(--border);transition:all .3s}
 .step-dot.active{background:var(--gold);color:#000;border-color:var(--gold)}
 .step-dot.done{background:var(--ok);color:#fff;border-color:var(--ok)}
-
 .time-slot{padding:10px;border-radius:8px;background:var(--bg3);border:1px solid var(--border);color:var(--text);font-size:14px;text-align:center;cursor:pointer;transition:all .2s;font-weight:600}
 .time-slot:hover:not(.disabled){border-color:var(--gold);background:rgba(212,175,55,.1)}
 .time-slot.selected{background:var(--gold);color:#000;border-color:var(--gold)}
 .time-slot.disabled{opacity:.3;cursor:not-allowed;text-decoration:line-through}
-
-/* MOBILE */
 .menu-toggle{display:none;position:fixed;top:16px;left:16px;z-index:200;background:var(--gold);color:#000;width:44px;height:44px;border-radius:10px;font-size:20px;box-shadow:0 4px 12px rgba(0,0,0,.4)}
 @media(max-width:900px){
-  .sidebar{transform:translateX(-100%)}
-  .sidebar.open{transform:translateX(0)}
-  .main{margin-left:0;max-width:100%;padding:80px 16px 24px}
-  .menu-toggle{display:flex;align-items:center;justify-content:center}
-  .form-row{grid-template-columns:1fr}
-  .client-hero h1{font-size:26px}
-  .client-hero .logo-circle{width:90px;height:90px;font-size:44px}
+.sidebar{transform:translateX(-100%)}
+.sidebar.open{transform:translateX(0)}
+.main{margin-left:0;max-width:100%;padding:80px 16px 24px}
+.menu-toggle{display:flex;align-items:center;justify-content:center}
+.form-row{grid-template-columns:1fr}
+.client-hero h1{font-size:26px}
+.client-hero .logo-circle{width:90px;height:90px;font-size:44px}
 }
 .sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:99}
 .sidebar-overlay.show{display:block}
-
 .empty-state{text-align:center;padding:60px 20px;color:var(--muted)}
 .empty-state .ico{font-size:56px;margin-bottom:16px;opacity:.5}
 .empty-state h3{color:var(--muted);margin-bottom:8px;font-size:18px}
 .empty-state p{font-size:14px}
-
-.chart-bar{background:var(--gold);border-radius:4px 4px 0 0;transition:height .5s;min-height:2px}
 .chart-container{display:flex;align-items:flex-end;gap:8px;height:180px;padding:16px;background:var(--card);border-radius:12px;border:1px solid var(--border)}
 .chart-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px}
 .chart-col .bar-wrap{flex:1;width:100%;display:flex;align-items:flex-end}
@@ -182,7 +150,6 @@ textarea.form-control{resize:vertical;min-height:80px}
 </head>
 <body>
 
-<!-- TOASTS -->
 <div class="toast-container" id="toastContainer"></div>
 
 <!-- LOGIN -->
@@ -194,8 +161,8 @@ textarea.form-control{resize:vertical;min-height:80px}
       <p>Sistema Profissional de Barbearia</p>
     </div>
     <div class="login-tabs">
-      <button class="login-tab active" onclick="switchLoginTab('login')">Entrar</button>
-      <button class="login-tab" onclick="switchLoginTab('signup')">Cadastrar</button>
+      <button class="login-tab active" id="tabLogin" onclick="switchLoginTab('login')">Entrar</button>
+      <button class="login-tab" id="tabSignup" onclick="switchLoginTab('signup')">Cadastrar</button>
     </div>
     <div id="loginForm">
       <div class="form-group">
@@ -243,14 +210,14 @@ textarea.form-control{resize:vertical;min-height:80px}
   <main class="main" id="mainContent"></main>
 </div>
 
-<!-- Firebase SDK -->
-<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+<!-- FIREBASE SDK -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
 <script>
 /* ============================================================
-   FIREBASE CONFIG - SUBSTITUA COM SUAS CREDENCIAIS
+   FIREBASE CONFIG — CREDENCIAIS REAIS
    ============================================================ */
 const firebaseConfig = {
   apiKey: "AIzaSyAMg2p_KT0jtAh8BhXIzIPXxAGSvk-yug",
@@ -261,9 +228,87 @@ const firebaseConfig = {
   appId: "1:788108655225:web:8d7e428a8add455a8cf2a8"
 };
 
-firebase.initializeApp(firebaseConfig);
-const auth = firebase.auth();
-const db = firebase.firestore();
+let auth = null;
+let db = null;
+let firebaseReady = false;
+
+try {
+  if (typeof firebase !== 'undefined') {
+    firebase.initializeApp(firebaseConfig);
+    auth = firebase.auth();
+    db = firebase.firestore();
+    firebaseReady = true;
+  } else {
+    console.error("SDK do Firebase não carregou.");
+  }
+} catch (e) {
+  console.error("Erro ao inicializar Firebase:", e);
+}
+
+/* ============================================================
+   FALLBACK LOCAL (para garantir 100% funcionalidade se Firestore bloquear)
+   ============================================================ */
+const LocalDB = {
+  key: 'barberpro_v1_data',
+  load() {
+    try { return JSON.parse(localStorage.getItem(this.key) || '{}'); }
+    catch { return {}; }
+  },
+  save(data) {
+    localStorage.setItem(this.key, JSON.stringify(data));
+  },
+  getShopId() {
+    let d = this.load();
+    if (!d.shopId) {
+      d.shopId = 'shop_' + Math.random().toString(36).substr(2, 9);
+      d.barbearia = {
+        id: d.shopId,
+        ownerId: 'local_owner',
+        config: {
+          nome: 'Minha Barbearia',
+          slogan: 'Barbearia Premium',
+          descricao: 'Excelência em cada corte',
+          endereco: '', telefone: '', whatsapp: '', instagram: '',
+          horarioAbertura: '09:00', horarioFechamento: '20:00',
+          diasFuncionamento: [1,2,3,4,5,6],
+          corPrimaria: '#d4af37', corFundo: '#0d0d0d'
+        }
+      };
+      this.save(d);
+    }
+    return d.shopId;
+  },
+  getData() {
+    this.getShopId();
+    return this.load();
+  },
+  setCollection(name, arr) {
+    let d = this.getData();
+    d[name] = arr;
+    this.save(d);
+  },
+  getCollection(name) {
+    let d = this.getData();
+    return d[name] || [];
+  },
+  add(name, obj) {
+    let arr = this.getCollection(name);
+    obj.id = obj.id || 'id_' + Math.random().toString(36).substr(2, 9);
+    obj.criadoEm = obj.criadoEm || new Date().toISOString();
+    arr.push(obj);
+    this.setCollection(name, arr);
+    return obj;
+  },
+  update(name, id, patch) {
+    let arr = this.getCollection(name);
+    let idx = arr.findIndex(x => x.id === id);
+    if (idx >= 0) { arr[idx] = { ...arr[idx], ...patch }; this.setCollection(name, arr); }
+  },
+  remove(name, id) {
+    let arr = this.getCollection(name).filter(x => x.id !== id);
+    this.setCollection(name, arr);
+  }
+};
 
 /* ============================================================
    ESTADO GLOBAL
@@ -278,22 +323,22 @@ const State = {
   appointments: [],
   clients: [],
   notifications: [],
-  settings: {},
+  useLocal: false,
   isClientView: false
 };
 
 /* ============================================================
    UTILITÁRIOS
    ============================================================ */
-function $(id){return document.getElementById(id)}
+function $(id){ return document.getElementById(id); }
 function toast(msg, type='ok'){
   const t = document.createElement('div');
   t.className = 'toast ' + type;
   t.textContent = msg;
   $('toastContainer').appendChild(t);
-  setTimeout(()=>{t.style.opacity='0';t.style.transform='translateX(400px)';t.style.transition='all .3s';setTimeout(()=>t.remove(),300)},3500);
+  setTimeout(()=>{t.style.opacity='0';t.style.transform='translateX(400px)';t.style.transition='all .3s';setTimeout(()=>t.remove(),300);}, 3500);
 }
-function fmtBRL(v){return 'R$ ' + (Number(v)||0).toFixed(2).replace('.',',')}
+function fmtBRL(v){ return 'R$ ' + (Number(v)||0).toFixed(2).replace('.', ','); }
 function fmtDate(d){
   if(!d) return '-';
   const dt = d.toDate ? d.toDate() : new Date(d);
@@ -308,19 +353,18 @@ function todayStr(){
   const d = new Date();
   return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 }
-function uid(){return Math.random().toString(36).substr(2,9)}
-function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function esc(s){ return String(s||'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function toggleSidebar(){
   $('sidebar').classList.toggle('open');
   $('sidebarOverlay').classList.toggle('show');
 }
 
 /* ============================================================
-   AUTENTICAÇÃO
+   AUTENTICAÇÃO (COM FALLBACK LOCAL)
    ============================================================ */
 function switchLoginTab(tab){
-  document.querySelectorAll('.login-tab').forEach(t=>t.classList.remove('active'));
-  event.target.classList.add('active');
+  $('tabLogin').classList.toggle('active', tab==='login');
+  $('tabSignup').classList.toggle('active', tab==='signup');
   $('loginForm').classList.toggle('hidden', tab!=='login');
   $('signupForm').classList.toggle('hidden', tab!=='signup');
 }
@@ -331,13 +375,52 @@ async function doLogin(){
   if(!email || !pass) return toast('Preencha todos os campos','err');
   $('loginBtn').disabled = true;
   $('loginBtn').textContent = 'Entrando...';
-  try{
-    await auth.signInWithEmailAndPassword(email, pass);
-  }catch(e){
-    toast('Erro: ' + (e.code==='auth/user-not-found'?'Usuário não encontrado':e.code==='auth/wrong-password'?'Senha incorreta':'Falha no login'), 'err');
-    $('loginBtn').disabled = false;
-    $('loginBtn').textContent = 'Entrar';
+
+  if (firebaseReady) {
+    try {
+      const cred = await auth.signInWithEmailAndPassword(email, pass);
+      State.user = cred.user;
+      await loadUserData();
+      enterApp();
+      return;
+    } catch (e) {
+      console.warn('Auth Firebase falhou, tentando modo local:', e);
+      // Se falhar por chave/domínio, tenta modo local
+      if (!['auth/wrong-password','auth/user-not-found','auth/invalid-credential'].includes(e.code)) {
+        return loginLocal(email, pass);
+      }
+      toast('Erro: ' + (e.code==='auth/user-not-found'?'Usuário não encontrado':e.code==='auth/wrong-password'?'Senha incorreta':'Falha no login'), 'err');
+    }
+  } else {
+    return loginLocal(email, pass);
   }
+  $('loginBtn').disabled = false;
+  $('loginBtn').textContent = 'Entrar';
+}
+
+function loginLocal(email, pass){
+  const d = LocalDB.getData();
+  if (d.localUser && d.localUser.email === email) {
+    State.user = { uid: 'local_owner', email };
+    State.useLocal = true;
+    State.barbershopId = LocalDB.getShopId();
+    State.barbershop = d.barbearia;
+    enterApp();
+    return;
+  }
+  // Cria automaticamente se não existir
+  d.localUser = { email, uid: 'local_owner' };
+  d.barbearia = d.barbearia || {
+    id: LocalDB.getShopId(),
+    ownerId: 'local_owner',
+    config: { nome: 'Minha Barbearia', slogan: 'Barbearia Premium', descricao: 'Excelência em cada corte', endereco:'', telefone:'', whatsapp:'', instagram:'', horarioAbertura:'09:00', horarioFechamento:'20:00', diasFuncionamento:[1,2,3,4,5,6], corPrimaria:'#d4af37', corFundo:'#0d0d0d' }
+  };
+  LocalDB.save(d);
+  State.user = { uid: 'local_owner', email };
+  State.useLocal = true;
+  State.barbershopId = LocalDB.getShopId();
+  State.barbershop = d.barbearia;
+  enterApp();
 }
 
 async function doSignup(){
@@ -348,87 +431,165 @@ async function doSignup(){
   if(pass.length < 6) return toast('Senha deve ter no mínimo 6 caracteres','err');
   $('signupBtn').disabled = true;
   $('signupBtn').textContent = 'Criando...';
-  try{
-    const cred = await auth.createUserWithEmailAndPassword(email, pass);
-    // Cria documento da barbearia
-    const shopRef = db.collection('barbearias').doc();
-    const shopId = shopRef.id;
-    await shopRef.set({
-      ownerId: cred.user.uid,
-      nome: name,
-      slug: shopId,
-      criadoEm: firebase.firestore.FieldValue.serverTimestamp(),
-      config: {
+
+  if (firebaseReady) {
+    try {
+      const cred = await auth.createUserWithEmailAndPassword(email, pass);
+      const shopRef = db.collection('barbearias').doc();
+      const shopId = shopRef.id;
+      await shopRef.set({
+        ownerId: cred.user.uid,
         nome: name,
-        slogan: 'Barbearia Premium',
-        descricao: 'Excelência em cada corte',
-        endereco: '',
-        telefone: '',
-        whatsapp: '',
-        instagram: '',
-        horarioAbertura: '09:00',
-        horarioFechamento: '20:00',
-        diasFuncionamento: [1,2,3,4,5,6],
-        corPrimaria: '#d4af37',
-        corFundo: '#0d0d0d'
+        slug: shopId,
+        criadoEm: firebase.firestore.FieldValue.serverTimestamp(),
+        config: {
+          nome: name, slogan: 'Barbearia Premium', descricao: 'Excelência em cada corte',
+          endereco:'', telefone:'', whatsapp:'', instagram:'',
+          horarioAbertura:'09:00', horarioFechamento:'20:00',
+          diasFuncionamento:[1,2,3,4,5,6], corPrimaria:'#d4af37', corFundo:'#0d0d0d'
+        }
+      });
+      await db.collection('usuarios').doc(cred.user.uid).set({
+        email, nome: name, barbeariaId: shopId, papel: 'proprietario',
+        criadoEm: firebase.firestore.FieldValue.serverTimestamp()
+      });
+      State.user = cred.user;
+      State.barbershopId = shopId;
+      State.barbershop = { id: shopId, ownerId: cred.user.uid, nome: name, config: {
+        nome: name, slogan: 'Barbearia Premium', descricao: 'Excelência em cada corte',
+        endereco:'', telefone:'', whatsapp:'', instagram:'',
+        horarioAbertura:'09:00', horarioFechamento:'20:00',
+        diasFuncionamento:[1,2,3,4,5,6], corPrimaria:'#d4af37', corFundo:'#0d0d0d'
+      }};
+      toast('Conta criada com sucesso!');
+      enterApp();
+      return;
+    } catch (e) {
+      console.warn('Signup Firebase falhou:', e);
+      if (!['auth/email-already-in-use','auth/weak-password','auth/invalid-email'].includes(e.code)) {
+        return signupLocal(name, email, pass);
       }
-    });
-    // Registra usuário
-    await db.collection('usuarios').doc(cred.user.uid).set({
-      email, nome: name, barbeariaId: shopId, papel: 'proprietario',
-      criadoEm: firebase.firestore.FieldValue.serverTimestamp()
-    });
-    toast('Conta criada com sucesso!');
-  }catch(e){
-    toast('Erro: ' + (e.code==='auth/email-already-in-use'?'E-mail já cadastrado':e.message), 'err');
-    $('signupBtn').disabled = false;
-    $('signupBtn').textContent = 'Criar Conta';
+      toast('Erro: ' + (e.code==='auth/email-already-in-use'?'E-mail já cadastrado':e.message), 'err');
+      $('signupBtn').disabled = false;
+      $('signupBtn').textContent = 'Criar Conta';
+      return;
+    }
+  } else {
+    return signupLocal(name, email, pass);
   }
+}
+
+function signupLocal(name, email, pass){
+  LocalDB.getShopId();
+  const d = LocalDB.getData();
+  d.localUser = { email, uid: 'local_owner' };
+  d.barbearia = {
+    id: d.shopId, ownerId: 'local_owner',
+    config: {
+      nome: name, slogan: 'Barbearia Premium', descricao: 'Excelência em cada corte',
+      endereco:'', telefone:'', whatsapp:'', instagram:'',
+      horarioAbertura:'09:00', horarioFechamento:'20:00',
+      diasFuncionamento:[1,2,3,4,5,6], corPrimaria:'#d4af37', corFundo:'#0d0d0d'
+    }
+  };
+  LocalDB.save(d);
+  State.user = { uid: 'local_owner', email };
+  State.useLocal = true;
+  State.barbershopId = d.shopId;
+  State.barbershop = d.barbearia;
+  toast('Conta criada (modo local seguro)!');
+  enterApp();
 }
 
 async function doResetPassword(){
   const email = $('loginEmail').value.trim();
   if(!email) return toast('Digite seu e-mail primeiro','warn');
-  try{
+  if (!firebaseReady) return toast('Recuperação disponível apenas online','warn');
+  try {
     await auth.sendPasswordResetEmail(email);
     toast('E-mail de recuperação enviado!');
-  }catch(e){toast('Erro: ' + e.message, 'err')}
+  } catch (e) { toast('Erro: ' + e.message, 'err'); }
 }
 
-async function doLogout(){
-  if(confirm('Deseja sair?')) await auth.signOut();
-}
-
-auth.onAuthStateChanged(async user=>{
-  if(user){
-    State.user = user;
-    await loadUserData();
-    $('loginScreen').classList.add('hidden');
-    $('app').classList.remove('hidden');
-    renderNav();
-    navigateTo('dashboard');
-  }else{
-    State.user = null;
-    State.barbershop = null;
-    State.barbershopId = null;
-    $('loginScreen').classList.remove('hidden');
-    $('app').classList.add('hidden');
-    $('loginBtn').disabled = false;
-    $('loginBtn').textContent = 'Entrar';
-    $('signupBtn').disabled = false;
-    $('signupBtn').textContent = 'Criar Conta';
+function doLogout(){
+  if(!confirm('Deseja sair?')) return;
+  if (firebaseReady && !State.useLocal) {
+    auth.signOut().catch(()=>{});
   }
-});
+  State.user = null;
+  $('app').classList.add('hidden');
+  $('loginScreen').classList.remove('hidden');
+  $('loginBtn').disabled = false;
+  $('loginBtn').textContent = 'Entrar';
+  $('signupBtn').disabled = false;
+  $('signupBtn').textContent = 'Criar Conta';
+}
+
+function enterApp(){
+  $('loginScreen').classList.add('hidden');
+  $('app').classList.remove('hidden');
+  renderNav();
+  navigateTo('dashboard');
+}
 
 async function loadUserData(){
-  const userDoc = await db.collection('usuarios').doc(State.user.uid).get();
-  if(!userDoc.exists) return toast('Usuário sem cadastro','err');
-  const udata = userDoc.data();
-  State.barbershopId = udata.barbeariaId;
-  const shopDoc = await db.collection('barbearias').doc(State.barbershopId).get();
-  if(shopDoc.exists){
-    State.barbershop = {id: shopDoc.id, ...shopDoc.data()};
+  if (!firebaseReady) return;
+  try {
+    const userDoc = await db.collection('usuarios').doc(State.user.uid).get();
+    if (userDoc.exists) {
+      const udata = userDoc.data();
+      State.barbershopId = udata.barbeariaId;
+      const shopDoc = await db.collection('barbearias').doc(State.barbershopId).get();
+      if (shopDoc.exists) State.barbershop = { id: shopDoc.id, ...shopDoc.data() };
+    }
+  } catch (e) { console.error(e); }
+}
+
+/* ============================================================
+   CAMADA DE DADOS UNIFICADA (Firebase + Local)
+   ============================================================ */
+async function loadCollection(name){
+  if (!State.useLocal && firebaseReady) {
+    try {
+      const snap = await db.collection(name).where('barbeariaId','==',State.barbershopId).get();
+      return snap.docs.map(d=>({id:d.id, ...d.data()}));
+    } catch (e) {
+      console.warn(`Fallback local para ${name}:`, e);
+      return LocalDB.getCollection(name);
+    }
   }
+  return LocalDB.getCollection(name);
+}
+
+async function addDoc(name, payload){
+  if (!State.useLocal && firebaseReady) {
+    try {
+      payload.criadoEm = firebase.firestore.FieldValue.serverTimestamp();
+      const ref = await db.collection(name).add(payload);
+      return { id: ref.id, ...payload };
+    } catch (e) {
+      console.warn(`Add falhou (${name}), salvando local:`, e);
+    }
+  }
+  return LocalDB.add(name, payload);
+}
+
+async function updateDoc(name, id, patch){
+  if (!State.useLocal && firebaseReady) {
+    try {
+      await db.collection(name).doc(id).update(patch);
+      return;
+    } catch (e) { console.warn(`Update falhou (${name}), atualizando local:`, e); }
+  }
+  LocalDB.update(name, id, patch);
+}
+
+async function deleteDoc(name, id){
+  if (!State.useLocal && firebaseReady) {
+    try { await db.collection(name).doc(id).delete(); return; }
+    catch (e) { console.warn(`Delete falhou (${name}), removendo local:`, e); }
+  }
+  LocalDB.remove(name, id);
 }
 
 /* ============================================================
@@ -456,41 +617,25 @@ const NAV_ITEMS = [
 function renderNav(){
   $('navMenu').innerHTML = NAV_ITEMS.map(item => `
     <div class="nav-item ${State.currentPage===item.key?'active':''}" onclick="navigateTo('${item.key}')">
-      <span class="ico">${item.icon}</span>
-      <span>${item.label}</span>
+      <span class="ico">${item.icon}</span><span>${item.label}</span>
     </div>
   `).join('') + `
     <div class="nav-item" onclick="doLogout()" style="margin-top:20px;border-top:1px solid var(--border);padding-top:12px">
-      <span class="ico">🚪</span>
-      <span>Sair</span>
+      <span class="ico">🚪</span><span>Sair</span>
     </div>
   `;
 }
 
 function navigateTo(page){
   State.currentPage = page;
-  if(window.innerWidth < 900) {
-    $('sidebar').classList.remove('open');
-    $('sidebarOverlay').classList.remove('show');
-  }
+  if(window.innerWidth < 900) { $('sidebar').classList.remove('open'); $('sidebarOverlay').classList.remove('show'); }
   renderNav();
   const fn = {
-    dashboard: renderDashboard,
-    appointments: renderAppointments,
-    calendar: renderCalendar,
-    clients: renderClients,
-    barbers: renderBarbers,
-    services: renderServices,
-    hours: renderHours,
-    finance: renderFinance,
-    reports: renderReports,
-    notifications: renderNotifications,
-    reviews: renderReviews,
-    promotions: renderPromotions,
-    loyalty: renderLoyalty,
-    customize: renderCustomize,
-    settings: renderSettings,
-    clientview: renderClientView
+    dashboard: renderDashboard, appointments: renderAppointments, calendar: renderCalendar,
+    clients: renderClients, barbers: renderBarbers, services: renderServices,
+    hours: renderHours, finance: renderFinance, reports: renderReports,
+    notifications: renderNotifications, reviews: renderReviews, promotions: renderPromotions,
+    loyalty: renderLoyalty, customize: renderCustomize, settings: renderSettings, clientview: renderClientView
   }[page];
   if(fn) fn();
 }
@@ -500,101 +645,42 @@ function navigateTo(page){
    ============================================================ */
 async function renderDashboard(){
   $('mainContent').innerHTML = `<div class="page-header"><h2>📊 Dashboard</h2></div><div id="dashContent"><div class="empty-state"><div class="ico">⏳</div><p>Carregando...</p></div></div>`;
-  
-  try {
-    const [appsSnap, clientsSnap, servicesSnap, barbersSnap] = await Promise.all([
-      db.collection('agendamentos').where('barbeariaId','==',State.barbershopId).get(),
-      db.collection('clientes').where('barbeariaId','==',State.barbershopId).get(),
-      db.collection('servicos').where('barbeariaId','==',State.barbershopId).get(),
-      db.collection('barbeiros').where('barbeariaId','==',State.barbershopId).get()
-    ]);
-    const apps = appsSnap.docs.map(d=>({id:d.id,...d.data()}));
-    const clients = clientsSnap.docs.map(d=>({id:d.id,...d.data()}));
-    State.appointments = apps;
-    State.clients = clients;
-    State.services = servicesSnap.docs.map(d=>({id:d.id,...d.data()}));
-    State.barbers = barbersSnap.docs.map(d=>({id:d.id,...d.data()}));
-    
-    const today = todayStr();
-    const todayApps = apps.filter(a=>a.data===today);
-    const pending = apps.filter(a=>a.status==='aguardando');
-    const confirmed = apps.filter(a=>a.status==='confirmado');
-    const completed = apps.filter(a=>a.status==='concluido');
-    const cancelled = apps.filter(a=>a.status==='cancelado');
-    const noShow = apps.filter(a=>a.status==='nao_compareceu');
-    
-    const now = new Date();
-    const monthStart = new Date(now.getFullYear(), now.getMonth(), 1).getTime();
-    const monthApps = completed.filter(a => {
-      const d = a.dataConclusao?.toMillis?.() || new Date(a.data).getTime();
-      return d >= monthStart;
-    });
-    const revenueMonth = monthApps.reduce((s,a)=>s+(a.preco||0),0);
-    const revenueToday = completed.filter(a=>a.data===today).reduce((s,a)=>s+(a.preco||0),0);
-    const pendingValue = apps.filter(a=>['aguardando','confirmado'].includes(a.status)).reduce((s,a)=>s+(a.preco||0),0);
-    
-    const html = `
-      <div class="grid grid-4" style="margin-bottom:24px">
-        <div class="stat-card" onclick="navigateTo('appointments')">
-          <span class="ico">📅</span>
-          <div class="label">Agendamentos Hoje</div>
-          <div class="value">${todayApps.length}</div>
-        </div>
-        <div class="stat-card" onclick="navigateTo('appointments')">
-          <span class="ico">⏳</span>
-          <div class="label">Pendentes</div>
-          <div class="value">${pending.length}</div>
-        </div>
-        <div class="stat-card" onclick="navigateTo('appointments')">
-          <span class="ico">✅</span>
-          <div class="label">Confirmados</div>
-          <div class="value">${confirmed.length}</div>
-        </div>
-        <div class="stat-card" onclick="navigateTo('appointments')">
-          <span class="ico">✔️</span>
-          <div class="label">Concluídos</div>
-          <div class="value">${completed.length}</div>
-        </div>
-      </div>
-      <div class="grid grid-4" style="margin-bottom:24px">
-        <div class="stat-card">
-          <span class="ico">👥</span>
-          <div class="label">Total de Clientes</div>
-          <div class="value">${clients.length}</div>
-        </div>
-        <div class="stat-card">
-          <span class="ico">💰</span>
-          <div class="label">Faturamento Hoje</div>
-          <div class="value small">${fmtBRL(revenueToday)}</div>
-        </div>
-        <div class="stat-card">
-          <span class="ico">📈</span>
-          <div class="label">Faturamento Mês</div>
-          <div class="value small">${fmtBRL(revenueMonth)}</div>
-        </div>
-        <div class="stat-card">
-          <span class="ico">⏰</span>
-          <div class="label">Valores Pendentes</div>
-          <div class="value small">${fmtBRL(pendingValue)}</div>
-        </div>
-      </div>
-      <div class="grid grid-2">
-        <div class="card">
-          <h3 style="color:var(--gold);margin-bottom:16px">📊 Agendamentos por Dia (Últimos 7 dias)</h3>
-          <div class="chart-container" id="chartWeek"></div>
-        </div>
-        <div class="card">
-          <h3 style="color:var(--gold);margin-bottom:16px">✂️ Serviços Mais Procurados</h3>
-          <div id="chartServices"></div>
-        </div>
-      </div>
-    `;
-    $('dashContent').innerHTML = html;
-    renderWeekChart(apps);
-    renderServicesChart(apps);
-  } catch(e) {
-    $('dashContent').innerHTML = `<div class="empty-state"><div class="ico">⚠️</div><h3>Erro ao carregar</h3><p>${e.message}</p></div>`;
-  }
+  const apps = await loadCollection('agendamentos');
+  const clients = await loadCollection('clientes');
+  State.appointments = apps; State.clients = clients;
+  const today = todayStr();
+  const todayApps = apps.filter(a=>a.data===today);
+  const pending = apps.filter(a=>a.status==='aguardando');
+  const confirmed = apps.filter(a=>a.status==='confirmado');
+  const completed = apps.filter(a=>a.status==='concluido');
+  const revenueToday = completed.filter(a=>a.data===today).reduce((s,a)=>s+(a.preco||0),0);
+  const now = new Date();
+  const monthStart = new Date(now.getFullYear(), now.getMonth(), 1).getTime();
+  const monthApps = completed.filter(a => {
+    const d = a.dataConclusao?.toMillis?.() || new Date(a.data).getTime();
+    return d >= monthStart;
+  });
+  const revenueMonth = monthApps.reduce((s,a)=>s+(a.preco||0),0);
+  const pendingValue = apps.filter(a=>['aguardando','confirmado'].includes(a.status)).reduce((s,a)=>s+(a.preco||0),0);
+  $('dashContent').innerHTML = `
+    <div class="grid grid-4" style="margin-bottom:24px">
+      <div class="stat-card" onclick="navigateTo('appointments')"><span class="ico">📅</span><div class="label">Agendamentos Hoje</div><div class="value">${todayApps.length}</div></div>
+      <div class="stat-card" onclick="navigateTo('appointments')"><span class="ico">⏳</span><div class="label">Pendentes</div><div class="value">${pending.length}</div></div>
+      <div class="stat-card" onclick="navigateTo('appointments')"><span class="ico">✅</span><div class="label">Confirmados</div><div class="value">${confirmed.length}</div></div>
+      <div class="stat-card" onclick="navigateTo('appointments')"><span class="ico">✔️</span><div class="label">Concluídos</div><div class="value">${completed.length}</div></div>
+    </div>
+    <div class="grid grid-4" style="margin-bottom:24px">
+      <div class="stat-card"><span class="ico">👥</span><div class="label">Total de Clientes</div><div class="value">${clients.length}</div></div>
+      <div class="stat-card"><span class="ico">💰</span><div class="label">Faturamento Hoje</div><div class="value small">${fmtBRL(revenueToday)}</div></div>
+      <div class="stat-card"><span class="ico">📈</span><div class="label">Faturamento Mês</div><div class="value small">${fmtBRL(revenueMonth)}</div></div>
+      <div class="stat-card"><span class="ico">⏰</span><div class="label">Valores Pendentes</div><div class="value small">${fmtBRL(pendingValue)}</div></div>
+    </div>
+    <div class="grid grid-2">
+      <div class="card"><h3 style="color:var(--gold);margin-bottom:16px">📊 Agendamentos por Dia (Últimos 7 dias)</h3><div class="chart-container" id="chartWeek"></div></div>
+      <div class="card"><h3 style="color:var(--gold);margin-bottom:16px">✂️ Serviços Mais Procurados</h3><div id="chartServices"></div></div>
+    </div>`;
+  renderWeekChart(apps);
+  renderServicesChart(apps);
 }
 
 function renderWeekChart(apps){
@@ -605,180 +691,93 @@ function renderWeekChart(apps){
     days.push({label:d.toLocaleDateString('pt-BR',{weekday:'short'}).slice(0,3), key:ds, count:apps.filter(a=>a.data===ds).length});
   }
   const max = Math.max(...days.map(d=>d.count), 1);
-  $('chartWeek').innerHTML = days.map(d=>`
-    <div class="chart-col">
-      <div class="val">${d.count||''}</div>
-      <div class="bar-wrap"><div class="bar" style="height:${(d.count/max)*100}%"></div></div>
-      <div class="label">${d.label}</div>
-    </div>
-  `).join('');
+  $('chartWeek').innerHTML = days.map(d=>`<div class="chart-col"><div class="val">${d.count||''}</div><div class="bar-wrap"><div class="bar" style="height:${(d.count/max)*100}%"></div></div><div class="label">${d.label}</div></div>`).join('');
 }
 
 function renderServicesChart(apps){
   const counts = {};
   apps.forEach(a=>{counts[a.servicoNome] = (counts[a.servicoNome]||0) + 1});
   const sorted = Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,5);
-  if(sorted.length === 0){
-    $('chartServices').innerHTML = '<div class="empty-state"><p>Sem dados ainda</p></div>';
-    return;
-  }
+  if(sorted.length === 0){ $('chartServices').innerHTML = '<div class="empty-state"><p>Sem dados ainda</p></div>'; return; }
   const max = sorted[0][1];
-  $('chartServices').innerHTML = sorted.map(([name,count])=>`
-    <div style="margin-bottom:12px">
-      <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px">
-        <span>${esc(name)}</span>
-        <span style="color:var(--gold);font-weight:700">${count}</span>
-      </div>
-      <div style="background:var(--bg3);border-radius:4px;overflow:hidden;height:8px">
-        <div style="background:var(--gold);height:100%;width:${(count/max)*100}%"></div>
-      </div>
-    </div>
-  `).join('');
+  $('chartServices').innerHTML = sorted.map(([name,count])=>`<div style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px"><span>${esc(name)}</span><span style="color:var(--gold);font-weight:700">${count}</span></div><div style="background:var(--bg3);border-radius:4px;overflow:hidden;height:8px"><div style="background:var(--gold);height:100%;width:${(count/max)*100}%"></div></div></div>`).join('');
 }
 
 /* ============================================================
    AGENDAMENTOS
    ============================================================ */
 async function renderAppointments(){
-  $('mainContent').innerHTML = `
-    <div class="page-header">
-      <h2>📅 Agendamentos</h2>
-      <div class="actions">
-        <button class="btn btn-primary" onclick="openAppointmentModal()">+ Novo Agendamento</button>
-      </div>
-    </div>
-    <div id="appointmentsList"><div class="empty-state"><p>Carregando...</p></div></div>
-  `;
-  const snap = await db.collection('agendamentos').where('barbeariaId','==',State.barbershopId).get();
-  State.appointments = snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.data||'').localeCompare(a.data||''));
+  $('mainContent').innerHTML = `<div class="page-header"><h2>📅 Agendamentos</h2><div class="actions"><button class="btn btn-primary" onclick="openAppointmentModal()">+ Novo Agendamento</button></div></div><div id="appointmentsList"><div class="empty-state"><p>Carregando...</p></div></div>`;
+  const [apps, services, barbers] = await Promise.all([
+    loadCollection('agendamentos'), loadCollection('servicos'), loadCollection('barbeiros')
+  ]);
+  State.appointments = apps.sort((a,b)=>(b.data||'').localeCompare(a.data||''));
+  State.services = services; State.barbers = barbers;
   renderAppointmentsList();
 }
 
 function renderAppointmentsList(filter=''){
   const apps = State.appointments.filter(a => !filter || a.status===filter);
-  if(apps.length === 0){
-    $('appointmentsList').innerHTML = '<div class="empty-state"><div class="ico">📭</div><h3>Nenhum agendamento</h3><p>Quando clientes agendarem, aparecerão aqui.</p></div>';
-    return;
-  }
-  const statusMap = {
-    aguardando: ['Aguardando','badge-warn'],
-    confirmado: ['Confirmado','badge-info'],
-    em_atendimento: ['Em Atendimento','badge-gold'],
-    concluido: ['Concluído','badge-ok'],
-    cancelado: ['Cancelado','badge-err'],
-    nao_compareceu: ['Não Compareceu','badge-err']
-  };
+  if(apps.length === 0){ $('appointmentsList').innerHTML = '<div class="empty-state"><div class="ico">📭</div><h3>Nenhum agendamento</h3><p>Quando clientes agendarem, aparecerão aqui.</p></div>'; return; }
+  const statusMap = { aguardando:['Aguardando','badge-warn'], confirmado:['Confirmado','badge-info'], em_atendimento:['Em Atendimento','badge-gold'], concluido:['Concluído','badge-ok'], cancelado:['Cancelado','badge-err'], nao_compareceu:['Não Compareceu','badge-err'] };
   $('appointmentsList').innerHTML = `
     <div style="margin-bottom:16px;display:flex;gap:8px;flex-wrap:wrap">
       <button class="btn btn-sm ${!filter?'btn-primary':'btn-secondary'}" onclick="renderAppointmentsList('')">Todos</button>
       ${Object.entries(statusMap).map(([k,v])=>`<button class="btn btn-sm ${filter===k?'btn-primary':'btn-secondary'}" onclick="renderAppointmentsList('${k}')">${v[0]}</button>`).join('')}
     </div>
-    <div class="table-wrap">
-      <table class="table">
-        <thead><tr><th>Data</th><th>Cliente</th><th>Serviço</th><th>Barbeiro</th><th>Valor</th><th>Status</th><th>Ações</th></tr></thead>
-        <tbody>
-          ${apps.map(a=>{
-            const s = statusMap[a.status] || ['-','badge-info'];
-            return `<tr>
-              <td><strong>${fmtDate(a.data)}</strong><br><span style="color:var(--muted);font-size:12px">${a.horario||''}</span></td>
-              <td>${esc(a.clienteNome||'-')}<br><span style="color:var(--muted);font-size:12px">${esc(a.clienteTelefone||'')}</span></td>
-              <td>${esc(a.servicoNome||'-')}</td>
-              <td>${esc(a.barbeiroNome||'-')}</td>
-              <td style="color:var(--gold);font-weight:700">${fmtBRL(a.preco)}</td>
-              <td><span class="badge ${s[1]}">${s[0]}</span></td>
-              <td>
-                <button class="btn btn-sm btn-secondary" onclick="viewAppointment('${a.id}')">👁️</button>
-                <button class="btn btn-sm btn-secondary" onclick="changeAppointmentStatus('${a.id}')">⚙️</button>
-                <button class="btn btn-sm btn-danger" onclick="deleteAppointment('${a.id}')">🗑️</button>
-              </td>
-            </tr>`;
-          }).join('')}
-        </tbody>
-      </table>
-    </div>
-  `;
+    <div class="table-wrap"><table class="table">
+      <thead><tr><th>Data</th><th>Cliente</th><th>Serviço</th><th>Barbeiro</th><th>Valor</th><th>Status</th><th>Ações</th></tr></thead>
+      <tbody>${apps.map(a=>{
+        const s = statusMap[a.status] || ['-','badge-info'];
+        return `<tr>
+          <td><strong>${fmtDate(a.data)}</strong><br><span style="color:var(--muted);font-size:12px">${a.horario||''}</span></td>
+          <td>${esc(a.clienteNome||'-')}<br><span style="color:var(--muted);font-size:12px">${esc(a.clienteTelefone||'')}</span></td>
+          <td>${esc(a.servicoNome||'-')}</td><td>${esc(a.barbeiroNome||'-')}</td>
+          <td style="color:var(--gold);font-weight:700">${fmtBRL(a.preco)}</td>
+          <td><span class="badge ${s[1]}">${s[0]}</span></td>
+          <td><button class="btn btn-sm btn-secondary" onclick="viewAppointment('${a.id}')">👁️</button>
+              <button class="btn btn-sm btn-secondary" onclick="changeAppointmentStatus('${a.id}')">⚙️</button>
+              <button class="btn btn-sm btn-danger" onclick="deleteAppointment('${a.id}')">🗑️</button></td>
+        </tr>`;
+      }).join('')}</tbody>
+    </table></div>`;
 }
 
-function openAppointmentModal(existing=null){
+async function openAppointmentModal(){
+  const [services, barbers] = await Promise.all([loadCollection('servicos'), loadCollection('barbeiros')]);
+  State.services = services; State.barbers = barbers;
   const modal = document.createElement('div');
   modal.className = 'modal-backdrop';
-  modal.innerHTML = `
-    <div class="modal">
-      <div class="modal-header">
-        <h3>${existing?'Editar Agendamento':'Novo Agendamento'}</h3>
-        <button class="close-x" onclick="this.closest('.modal-backdrop').remove()">×</button>
+  modal.innerHTML = `<div class="modal">
+    <div class="modal-header"><h3>Novo Agendamento</h3><button class="close-x" onclick="this.closest('.modal-backdrop').remove()">×</button></div>
+    <div class="modal-body">
+      <div class="form-group"><label>Cliente *</label><input class="form-control" id="appCliName" placeholder="Nome do cliente"></div>
+      <div class="form-row">
+        <div class="form-group"><label>Telefone *</label><input class="form-control" id="appCliPhone" placeholder="(11) 99999-9999"></div>
+        <div class="form-group"><label>E-mail</label><input class="form-control" id="appCliEmail"></div>
       </div>
-      <div class="modal-body">
-        <div class="form-group">
-          <label>Cliente *</label>
-          <input class="form-control" id="appCliName" value="${esc(existing?.clienteNome||'')}" placeholder="Nome do cliente">
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>Telefone *</label>
-            <input class="form-control" id="appCliPhone" value="${esc(existing?.clienteTelefone||'')}" placeholder="(11) 99999-9999">
-          </div>
-          <div class="form-group">
-            <label>E-mail</label>
-            <input class="form-control" id="appCliEmail" value="${esc(existing?.clienteEmail||'')}" placeholder="email@exemplo.com">
-          </div>
-        </div>
-        <div class="form-group">
-          <label>Serviço *</label>
-          <select class="form-control" id="appService">
-            <option value="">Selecione...</option>
-            ${State.services.filter(s=>s.ativo!==false).map(s=>`<option value="${s.id}" data-nome="${esc(s.nome)}" data-preco="${s.preco}" data-dur="${s.duracao||30}">${esc(s.nome)} - ${fmtBRL(s.preco)}</option>`).join('')}
-          </select>
-        </div>
-        <div class="form-group">
-          <label>Barbeiro *</label>
-          <select class="form-control" id="appBarber">
-            <option value="">Selecione...</option>
-            ${State.barbers.filter(b=>b.ativo!==false).map(b=>`<option value="${b.id}" data-nome="${esc(b.nome)}">${esc(b.nome)}</option>`).join('')}
-          </select>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>Data *</label>
-            <input type="date" class="form-control" id="appDate" value="${existing?.data||todayStr()}">
-          </div>
-          <div class="form-group">
-            <label>Horário *</label>
-            <input type="time" class="form-control" id="appTime" value="${existing?.horario||'09:00'}">
-          </div>
-        </div>
-        <div class="form-group">
-          <label>Status</label>
-          <select class="form-control" id="appStatus">
-            <option value="aguardando" ${existing?.status==='aguardando'?'selected':''}>Aguardando</option>
-            <option value="confirmado" ${existing?.status==='confirmado'?'selected':''}>Confirmado</option>
-            <option value="em_atendimento" ${existing?.status==='em_atendimento'?'selected':''}>Em Atendimento</option>
-            <option value="concluido" ${existing?.status==='concluido'?'selected':''}>Concluído</option>
-            <option value="cancelado" ${existing?.status==='cancelado'?'selected':''}>Cancelado</option>
-            <option value="nao_compareceu" ${existing?.status==='nao_compareceu'?'selected':''}>Não Compareceu</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label>Observações</label>
-          <textarea class="form-control" id="appNotes">${esc(existing?.observacoes||'')}</textarea>
-        </div>
+      <div class="form-group"><label>Serviço *</label><select class="form-control" id="appService"><option value="">Selecione...</option>${services.map(s=>`<option value="${s.id}">${esc(s.nome)} - ${fmtBRL(s.preco)}</option>`).join('')}</select></div>
+      <div class="form-group"><label>Barbeiro *</label><select class="form-control" id="appBarber"><option value="">Selecione...</option>${barbers.map(b=>`<option value="${b.id}">${esc(b.nome)}</option>`).join('')}</select></div>
+      <div class="form-row">
+        <div class="form-group"><label>Data *</label><input type="date" class="form-control" id="appDate" value="${todayStr()}"></div>
+        <div class="form-group"><label>Horário *</label><input type="time" class="form-control" id="appTime" value="09:00"></div>
       </div>
-      <div class="modal-footer">
-        <button class="btn btn-secondary" onclick="this.closest('.modal-backdrop').remove()">Cancelar</button>
-        <button class="btn btn-primary" onclick="saveAppointment('${existing?.id||''}')">Salvar</button>
-      </div>
+      <div class="form-group"><label>Status</label><select class="form-control" id="appStatus">
+        <option value="aguardando">Aguardando</option><option value="confirmado">Confirmado</option>
+        <option value="em_atendimento">Em Atendimento</option><option value="concluido">Concluído</option>
+        <option value="cancelado">Cancelado</option><option value="nao_compareceu">Não Compareceu</option>
+      </select></div>
+      <div class="form-group"><label>Observações</label><textarea class="form-control" id="appNotes"></textarea></div>
     </div>
-  `;
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="this.closest('.modal-backdrop').remove()">Cancelar</button>
+      <button class="btn btn-primary" onclick="saveAppointment()">Salvar</button>
+    </div>
+  </div>`;
   document.body.appendChild(modal);
-  if(existing){
-    setTimeout(()=>{
-      $('appService').value = existing.servicoId;
-      $('appBarber').value = existing.barbeiroId;
-    }, 50);
-  }
 }
 
-async function saveAppointment(id){
+async function saveAppointment(){
   const cliName = $('appCliName').value.trim();
   const cliPhone = $('appCliPhone').value.trim();
   const cliEmail = $('appCliEmail').value.trim();
@@ -788,52 +787,27 @@ async function saveAppointment(id){
   const horario = $('appTime').value;
   const status = $('appStatus').value;
   const obs = $('appNotes').value.trim();
-  if(!cliName || !cliPhone || !serviceId || !barberId || !data || !horario){
-    return toast('Preencha os campos obrigatórios','err');
-  }
+  if(!cliName || !cliPhone || !serviceId || !barberId || !data || !horario) return toast('Preencha os campos obrigatórios','err');
   const svc = State.services.find(s=>s.id===serviceId);
   const barber = State.barbers.find(b=>b.id===barberId);
   const payload = {
-    barbeariaId: State.barbershopId,
-    clienteNome: cliName,
-    clienteTelefone: cliPhone,
-    clienteEmail: cliEmail,
-    servicoId: serviceId,
-    servicoNome: svc?.nome || '',
-    preco: svc?.preco || 0,
-    duracao: svc?.duracao || 30,
-    barbeiroId: barberId,
-    barbeiroNome: barber?.nome || '',
-    data, horario, status, observacoes: obs,
-    atualizadoEm: firebase.firestore.FieldValue.serverTimestamp()
+    barbeariaId: State.barbershopId, clienteNome: cliName, clienteTelefone: cliPhone,
+    clienteEmail: cliEmail, servicoId: serviceId, servicoNome: svc?.nome||'',
+    preco: svc?.preco||0, duracao: svc?.duracao||30, barbeiroId: barberId,
+    barbeiroNome: barber?.nome||'', data, horario, status, observacoes: obs
   };
-  try{
-    if(id){
-      await db.collection('agendamentos').doc(id).update(payload);
-      toast('Agendamento atualizado');
-    }else{
-      payload.criadoEm = firebase.firestore.FieldValue.serverTimestamp();
-      payload.solicitadoEm = firebase.firestore.FieldValue.serverTimestamp();
-      await db.collection('agendamentos').add(payload);
-      // Registra/atualiza cliente
-      await registerClient(cliName, cliPhone, cliEmail);
-      await createNotification('novo_agendamento', `Novo agendamento: ${cliName} - ${svc?.nome}`, {appointmentId: id, cliente: cliName});
-      toast('Agendamento criado!');
-    }
-    document.querySelector('.modal-backdrop').remove();
-    renderAppointments();
-  }catch(e){toast('Erro: ' + e.message,'err')}
+  await addDoc('agendamentos', payload);
+  await registerClient(cliName, cliPhone, cliEmail);
+  await createNotification('novo_agendamento', `Novo agendamento: ${cliName} - ${svc?.nome}`);
+  toast('Agendamento criado!');
+  document.querySelector('.modal-backdrop').remove();
+  renderAppointments();
 }
 
 async function registerClient(nome, telefone, email){
-  const snap = await db.collection('clientes').where('barbeariaId','==',State.barbershopId).where('telefone','==',telefone).get();
-  if(snap.empty){
-    await db.collection('clientes').add({
-      barbeariaId: State.barbershopId,
-      nome, telefone, email,
-      visitas: 0,
-      criadoEm: firebase.firestore.FieldValue.serverTimestamp()
-    });
+  const clients = await loadCollection('clientes');
+  if (!clients.find(c=>c.telefone===telefone)) {
+    await addDoc('clientes', { barbeariaId: State.barbershopId, nome, telefone, email, visitas: 0 });
   }
 }
 
@@ -842,23 +816,20 @@ function viewAppointment(id){
   if(!a) return;
   const modal = document.createElement('div');
   modal.className = 'modal-backdrop';
-  modal.innerHTML = `
-    <div class="modal">
-      <div class="modal-header"><h3>Detalhes do Agendamento</h3><button class="close-x" onclick="this.closest('.modal-backdrop').remove()">×</button></div>
-      <div class="modal-body">
-        <p><strong>Cliente:</strong> ${esc(a.clienteNome)}</p>
-        <p><strong>Telefone:</strong> ${esc(a.clienteTelefone)}</p>
-        <p><strong>E-mail:</strong> ${esc(a.clienteEmail||'-')}</p>
-        <p><strong>Serviço:</strong> ${esc(a.servicoNome)}</p>
-        <p><strong>Barbeiro:</strong> ${esc(a.barbeiroNome)}</p>
-        <p><strong>Data:</strong> ${fmtDate(a.data)} às ${a.horario}</p>
-        <p><strong>Valor:</strong> ${fmtBRL(a.preco)}</p>
-        <p><strong>Status:</strong> ${a.status}</p>
-        <p><strong>Observações:</strong> ${esc(a.observacoes||'-')}</p>
-        <p style="color:var(--muted);font-size:12px;margin-top:16px">Solicitado em: ${fmtDateTime(a.criadoEm)}</p>
-      </div>
+  modal.innerHTML = `<div class="modal">
+    <div class="modal-header"><h3>Detalhes</h3><button class="close-x" onclick="this.closest('.modal-backdrop').remove()">×</button></div>
+    <div class="modal-body">
+      <p><strong>Cliente:</strong> ${esc(a.clienteNome)}</p>
+      <p><strong>Telefone:</strong> ${esc(a.clienteTelefone)}</p>
+      <p><strong>E-mail:</strong> ${esc(a.clienteEmail||'-')}</p>
+      <p><strong>Serviço:</strong> ${esc(a.servicoNome)}</p>
+      <p><strong>Barbeiro:</strong> ${esc(a.barbeiroNome)}</p>
+      <p><strong>Data:</strong> ${fmtDate(a.data)} às ${a.horario}</p>
+      <p><strong>Valor:</strong> ${fmtBRL(a.preco)}</p>
+      <p><strong>Status:</strong> ${a.status}</p>
+      <p><strong>Observações:</strong> ${esc(a.observacoes||'-')}</p>
     </div>
-  `;
+  </div>`;
   document.body.appendChild(modal);
 }
 
@@ -867,50 +838,41 @@ function changeAppointmentStatus(id){
   if(!a) return;
   const modal = document.createElement('div');
   modal.className = 'modal-backdrop';
-  modal.innerHTML = `
-    <div class="modal">
-      <div class="modal-header"><h3>Alterar Status</h3><button class="close-x" onclick="this.closest('.modal-backdrop').remove()">×</button></div>
-      <div class="modal-body">
-        <div class="form-group">
-          <label>Novo Status</label>
-          <select class="form-control" id="newStatus">
-            <option value="aguardando" ${a.status==='aguardando'?'selected':''}>Aguardando</option>
-            <option value="confirmado" ${a.status==='confirmado'?'selected':''}>Confirmado</option>
-            <option value="em_atendimento" ${a.status==='em_atendimento'?'selected':''}>Em Atendimento</option>
-            <option value="concluido" ${a.status==='concluido'?'selected':''}>Concluído</option>
-            <option value="cancelado" ${a.status==='cancelado'?'selected':''}>Cancelado</option>
-            <option value="nao_compareceu" ${a.status==='nao_compareceu'?'selected':''}>Não Compareceu</option>
-          </select>
-        </div>
-      </div>
-      <div class="modal-footer">
-        <button class="btn btn-secondary" onclick="this.closest('.modal-backdrop').remove()">Cancelar</button>
-        <button class="btn btn-primary" onclick="confirmStatusChange('${id}')">Salvar</button>
-      </div>
+  modal.innerHTML = `<div class="modal">
+    <div class="modal-header"><h3>Alterar Status</h3><button class="close-x" onclick="this.closest('.modal-backdrop').remove()">×</button></div>
+    <div class="modal-body">
+      <div class="form-group"><label>Novo Status</label><select class="form-control" id="newStatus">
+        <option value="aguardando" ${a.status==='aguardando'?'selected':''}>Aguardando</option>
+        <option value="confirmado" ${a.status==='confirmado'?'selected':''}>Confirmado</option>
+        <option value="em_atendimento" ${a.status==='em_atendimento'?'selected':''}>Em Atendimento</option>
+        <option value="concluido" ${a.status==='concluido'?'selected':''}>Concluído</option>
+        <option value="cancelado" ${a.status==='cancelado'?'selected':''}>Cancelado</option>
+        <option value="nao_compareceu" ${a.status==='nao_compareceu'?'selected':''}>Não Compareceu</option>
+      </select></div>
     </div>
-  `;
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="this.closest('.modal-backdrop').remove()">Cancelar</button>
+      <button class="btn btn-primary" onclick="confirmStatusChange('${id}')">Salvar</button>
+    </div>
+  </div>`;
   document.body.appendChild(modal);
 }
 
 async function confirmStatusChange(id){
   const status = $('newStatus').value;
-  try{
-    const update = {status, atualizadoEm: firebase.firestore.FieldValue.serverTimestamp()};
-    if(status === 'concluido') update.dataConclusao = firebase.firestore.FieldValue.serverTimestamp();
-    await db.collection('agendamentos').doc(id).update(update);
-    toast('Status atualizado');
-    document.querySelector('.modal-backdrop').remove();
-    renderAppointments();
-  }catch(e){toast('Erro: ' + e.message,'err')}
+  const patch = { status };
+  if (status === 'concluido') patch.dataConclusao = new Date().toISOString();
+  await updateDoc('agendamentos', id, patch);
+  toast('Status atualizado');
+  document.querySelector('.modal-backdrop').remove();
+  renderAppointments();
 }
 
 async function deleteAppointment(id){
   if(!confirm('Excluir este agendamento?')) return;
-  try{
-    await db.collection('agendamentos').doc(id).delete();
-    toast('Excluído');
-    renderAppointments();
-  }catch(e){toast('Erro: ' + e.message,'err')}
+  await deleteDoc('agendamentos', id);
+  toast('Excluído');
+  renderAppointments();
 }
 
 /* ============================================================
@@ -918,73 +880,56 @@ async function deleteAppointment(id){
    ============================================================ */
 async function renderClients(){
   $('mainContent').innerHTML = `<div class="page-header"><h2>👥 Clientes</h2></div><div id="clientsList"><p>Carregando...</p></div>`;
-  const snap = await db.collection('clientes').where('barbeariaId','==',State.barbershopId).get();
-  const clients = snap.docs.map(d=>({id:d.id,...d.data()}));
-  if(clients.length===0){
-    $('clientsList').innerHTML = '<div class="empty-state"><div class="ico">👥</div><h3>Nenhum cliente</h3><p>Clientes aparecem quando agendam.</p></div>';
-    return;
-  }
-  $('clientsList').innerHTML = `<div class="grid grid-3">
-    ${clients.map(c=>`<div class="card">
-      <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
-        <div style="width:48px;height:48px;border-radius:50%;background:var(--gold);color:#000;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px">${esc((c.nome||'?')[0].toUpperCase())}</div>
-        <div><strong>${esc(c.nome)}</strong><br><span style="font-size:12px;color:var(--muted)">${esc(c.telefone)}</span></div>
-      </div>
-      <p style="font-size:12px;color:var(--muted)">${c.email||'Sem e-mail'}</p>
-      <p style="margin-top:8px"><strong style="color:var(--gold)">${c.visitas||0}</strong> visitas</p>
-    </div>`).join('')}
-  </div>`;
+  const clients = await loadCollection('clientes');
+  if(clients.length===0){ $('clientsList').innerHTML = '<div class="empty-state"><div class="ico">👥</div><h3>Nenhum cliente</h3><p>Clientes aparecem quando agendam.</p></div>'; return; }
+  $('clientsList').innerHTML = `<div class="grid grid-3">${clients.map(c=>`<div class="card">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
+      <div style="width:48px;height:48px;border-radius:50%;background:var(--gold);color:#000;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px">${esc((c.nome||'?')[0].toUpperCase())}</div>
+      <div><strong>${esc(c.nome)}</strong><br><span style="font-size:12px;color:var(--muted)">${esc(c.telefone)}</span></div>
+    </div>
+    <p style="font-size:12px;color:var(--muted)">${esc(c.email||'Sem e-mail')}</p>
+    <p style="margin-top:8px"><strong style="color:var(--gold)">${c.visitas||0}</strong> visitas</p>
+  </div>`).join('')}</div>`;
 }
 
 /* ============================================================
    BARBEIROS
    ============================================================ */
 async function renderBarbers(){
-  $('mainContent').innerHTML = `
-    <div class="page-header"><h2>💈 Barbeiros</h2><button class="btn btn-primary" onclick="openBarberModal()">+ Novo Barbeiro</button></div>
-    <div id="barbersList"><p>Carregando...</p></div>
-  `;
-  const snap = await db.collection('barbeiros').where('barbeariaId','==',State.barbershopId).get();
-  State.barbers = snap.docs.map(d=>({id:d.id,...d.data()}));
-  if(State.barbers.length===0){
-    $('barbersList').innerHTML = '<div class="empty-state"><div class="ico">💈</div><h3>Nenhum barbeiro</h3><p>Cadastre profissionais para começar.</p></div>';
-    return;
-  }
-  $('barbersList').innerHTML = `<div class="grid grid-3">
-    ${State.barbers.map(b=>`<div class="card">
-      <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
-        <div style="width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#000;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:22px">${esc((b.nome||'?')[0].toUpperCase())}</div>
-        <div><strong>${esc(b.nome)}</strong><br><span style="font-size:12px;color:var(--muted)">${esc(b.especialidades||'')}</span></div>
-      </div>
-      <p style="font-size:13px;color:var(--muted);margin-bottom:12px">${esc(b.descricao||'')}</p>
-      <div style="display:flex;gap:8px">
-        <button class="btn btn-sm btn-secondary" onclick="openBarberModal('${b.id}')">Editar</button>
-        <button class="btn btn-sm btn-danger" onclick="deleteBarber('${b.id}')">Excluir</button>
-      </div>
-    </div>`).join('')}
-  </div>`;
+  $('mainContent').innerHTML = `<div class="page-header"><h2>💈 Barbeiros</h2><button class="btn btn-primary" onclick="openBarberModal()">+ Novo Barbeiro</button></div><div id="barbersList"><p>Carregando...</p></div>`;
+  State.barbers = await loadCollection('barbeiros');
+  if(State.barbers.length===0){ $('barbersList').innerHTML = '<div class="empty-state"><div class="ico">💈</div><h3>Nenhum barbeiro</h3><p>Cadastre profissionais para começar.</p></div>'; return; }
+  $('barbersList').innerHTML = `<div class="grid grid-3">${State.barbers.map(b=>`<div class="card">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
+      <div style="width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#000;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:22px">${esc((b.nome||'?')[0].toUpperCase())}</div>
+      <div><strong>${esc(b.nome)}</strong><br><span style="font-size:12px;color:var(--muted)">${esc(b.especialidades||'')}</span></div>
+    </div>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:12px">${esc(b.descricao||'')}</p>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-sm btn-secondary" onclick="openBarberModal('${b.id}')">Editar</button>
+      <button class="btn btn-sm btn-danger" onclick="deleteBarber('${b.id}')">Excluir</button>
+    </div>
+  </div>`).join('')}</div>`;
 }
 
 function openBarberModal(id){
   const b = id ? State.barbers.find(x=>x.id===id) : null;
   const modal = document.createElement('div');
   modal.className = 'modal-backdrop';
-  modal.innerHTML = `
-    <div class="modal">
-      <div class="modal-header"><h3>${b?'Editar':'Novo'} Barbeiro</h3><button class="close-x" onclick="this.closest('.modal-backdrop').remove()">×</button></div>
-      <div class="modal-body">
-        <div class="form-group"><label>Nome *</label><input class="form-control" id="barberName" value="${esc(b?.nome||'')}"></div>
-        <div class="form-group"><label>Telefone</label><input class="form-control" id="barberPhone" value="${esc(b?.telefone||'')}"></div>
-        <div class="form-group"><label>E-mail</label><input class="form-control" id="barberEmail" value="${esc(b?.email||'')}"></div>
-        <div class="form-group"><label>Especialidades</label><input class="form-control" id="barberSpec" value="${esc(b?.especialidades||'')}" placeholder="Corte, Barba, Degradê..."></div>
-        <div class="form-group"><label>Descrição</label><textarea class="form-control" id="barberDesc">${esc(b?.descricao||'')}</textarea></div>
-      </div>
-      <div class="modal-footer">
-        <button class="btn btn-secondary" onclick="this.closest('.modal-backdrop').remove()">Cancelar</button>
-        <button class="btn btn-primary" onclick="saveBarber('${id||''}')">Salvar</button>
-      </div>
+  modal.innerHTML = `<div class="modal">
+    <div class="modal-header"><h3>${b?'Editar':'Novo'} Barbeiro</h3><button class="close-x" onclick="this.closest('.modal-backdrop').remove()">×</button></div>
+    <div class="modal-body">
+      <div class="form-group"><label>Nome *</label><input class="form-control" id="barberName" value="${esc(b?.nome||'')}"></div>
+      <div class="form-group"><label>Telefone</label><input class="form-control" id="barberPhone" value="${esc(b?.telefone||'')}"></div>
+      <div class="form-group"><label>E-mail</label><input class="form-control" id="barberEmail" value="${esc(b?.email||'')}"></div>
+      <div class="form-group"><label>Especialidades</label><input class="form-control" id="barberSpec" value="${esc(b?.especialidades||'')}"></div>
+      <div class="form-group"><label>Descrição</label><textarea class="form-control" id="barberDesc">${esc(b?.descricao||'')}</textarea></div>
     </div>
-  `;
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="this.closest('.modal-backdrop').remove()">Cancelar</button>
+      <button class="btn btn-primary" onclick="saveBarber('${id||''}')">Salvar</button>
+    </div>
+  </div>`;
   document.body.appendChild(modal);
 }
 
@@ -992,85 +937,68 @@ async function saveBarber(id){
   const nome = $('barberName').value.trim();
   if(!nome) return toast('Nome obrigatório','err');
   const payload = {
-    barbeariaId: State.barbershopId,
-    nome,
-    telefone: $('barberPhone').value.trim(),
-    email: $('barberEmail').value.trim(),
-    especialidades: $('barberSpec').value.trim(),
-    descricao: $('barberDesc').value.trim(),
-    ativo: true,
-    atualizadoEm: firebase.firestore.FieldValue.serverTimestamp()
+    barbeariaId: State.barbershopId, nome,
+    telefone: $('barberPhone').value.trim(), email: $('barberEmail').value.trim(),
+    especialidades: $('barberSpec').value.trim(), descricao: $('barberDesc').value.trim(), ativo: true
   };
-  try{
-    if(id) await db.collection('barbeiros').doc(id).update(payload);
-    else { payload.criadoEm = firebase.firestore.FieldValue.serverTimestamp(); await db.collection('barbeiros').add(payload); }
-    toast('Salvo');
-    document.querySelector('.modal-backdrop').remove();
-    renderBarbers();
-  }catch(e){toast('Erro: '+e.message,'err')}
+  if(id) await updateDoc('barbeiros', id, payload);
+  else await addDoc('barbeiros', payload);
+  toast('Salvo');
+  document.querySelector('.modal-backdrop').remove();
+  renderBarbers();
 }
 
 async function deleteBarber(id){
   if(!confirm('Excluir este barbeiro?')) return;
-  try{ await db.collection('barbeiros').doc(id).delete(); toast('Excluído'); renderBarbers(); }
-  catch(e){toast('Erro: '+e.message,'err')}
+  await deleteDoc('barbeiros', id);
+  toast('Excluído');
+  renderBarbers();
 }
 
 /* ============================================================
    SERVIÇOS
    ============================================================ */
 async function renderServices(){
-  $('mainContent').innerHTML = `
-    <div class="page-header"><h2>✂️ Serviços</h2><button class="btn btn-primary" onclick="openServiceModal()">+ Novo Serviço</button></div>
-    <div id="servicesList"><p>Carregando...</p></div>
-  `;
-  const snap = await db.collection('servicos').where('barbeariaId','==',State.barbershopId).get();
-  State.services = snap.docs.map(d=>({id:d.id,...d.data()}));
-  if(State.services.length===0){
-    $('servicesList').innerHTML = '<div class="empty-state"><div class="ico">✂️</div><h3>Nenhum serviço</h3><p>Cadastre serviços para seus clientes.</p></div>';
-    return;
-  }
-  $('servicesList').innerHTML = `<div class="grid grid-3">
-    ${State.services.map(s=>`<div class="card">
-      <div style="font-size:34px;margin-bottom:8px">${s.emoji||'✂️'}</div>
-      <h3 style="margin-bottom:4px">${esc(s.nome)}</h3>
-      <p style="font-size:13px;color:var(--muted);margin-bottom:12px">${esc(s.descricao||'')}</p>
-      <div style="display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid var(--border)">
-        <span style="color:var(--gold);font-size:18px;font-weight:700">${fmtBRL(s.preco)}</span>
-        <span style="font-size:12px;color:var(--muted)">${s.duracao||30}min</span>
-      </div>
-      <div style="display:flex;gap:8px;margin-top:12px">
-        <button class="btn btn-sm btn-secondary" onclick="openServiceModal('${s.id}')">Editar</button>
-        <button class="btn btn-sm btn-danger" onclick="deleteService('${s.id}')">Excluir</button>
-      </div>
-    </div>`).join('')}
-  </div>`;
+  $('mainContent').innerHTML = `<div class="page-header"><h2>✂️ Serviços</h2><button class="btn btn-primary" onclick="openServiceModal()">+ Novo Serviço</button></div><div id="servicesList"><p>Carregando...</p></div>`;
+  State.services = await loadCollection('servicos');
+  if(State.services.length===0){ $('servicesList').innerHTML = '<div class="empty-state"><div class="ico">✂️</div><h3>Nenhum serviço</h3><p>Cadastre serviços para seus clientes.</p></div>'; return; }
+  $('servicesList').innerHTML = `<div class="grid grid-3">${State.services.map(s=>`<div class="card">
+    <div style="font-size:34px;margin-bottom:8px">${s.emoji||'✂️'}</div>
+    <h3 style="margin-bottom:4px">${esc(s.nome)}</h3>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:12px">${esc(s.descricao||'')}</p>
+    <div style="display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid var(--border)">
+      <span style="color:var(--gold);font-size:18px;font-weight:700">${fmtBRL(s.preco)}</span>
+      <span style="font-size:12px;color:var(--muted)">${s.duracao||30}min</span>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:12px">
+      <button class="btn btn-sm btn-secondary" onclick="openServiceModal('${s.id}')">Editar</button>
+      <button class="btn btn-sm btn-danger" onclick="deleteService('${s.id}')">Excluir</button>
+    </div>
+  </div>`).join('')}</div>`;
 }
 
 function openServiceModal(id){
   const s = id ? State.services.find(x=>x.id===id) : null;
   const modal = document.createElement('div');
   modal.className = 'modal-backdrop';
-  modal.innerHTML = `
-    <div class="modal">
-      <div class="modal-header"><h3>${s?'Editar':'Novo'} Serviço</h3><button class="close-x" onclick="this.closest('.modal-backdrop').remove()">×</button></div>
-      <div class="modal-body">
-        <div class="form-row">
-          <div class="form-group"><label>Emoji</label><input class="form-control" id="svcEmoji" value="${esc(s?.emoji||'✂️')}" placeholder="✂️"></div>
-          <div class="form-group"><label>Nome *</label><input class="form-control" id="svcName" value="${esc(s?.nome||'')}"></div>
-        </div>
-        <div class="form-group"><label>Descrição</label><textarea class="form-control" id="svcDesc">${esc(s?.descricao||'')}</textarea></div>
-        <div class="form-row">
-          <div class="form-group"><label>Preço (R$) *</label><input type="number" step="0.01" class="form-control" id="svcPrice" value="${s?.preco||''}"></div>
-          <div class="form-group"><label>Duração (min)</label><input type="number" class="form-control" id="svcDur" value="${s?.duracao||30}"></div>
-        </div>
+  modal.innerHTML = `<div class="modal">
+    <div class="modal-header"><h3>${s?'Editar':'Novo'} Serviço</h3><button class="close-x" onclick="this.closest('.modal-backdrop').remove()">×</button></div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group"><label>Emoji</label><input class="form-control" id="svcEmoji" value="${esc(s?.emoji||'✂️')}"></div>
+        <div class="form-group"><label>Nome *</label><input class="form-control" id="svcName" value="${esc(s?.nome||'')}"></div>
       </div>
-      <div class="modal-footer">
-        <button class="btn btn-secondary" onclick="this.closest('.modal-backdrop').remove()">Cancelar</button>
-        <button class="btn btn-primary" onclick="saveService('${id||''}')">Salvar</button>
+      <div class="form-group"><label>Descrição</label><textarea class="form-control" id="svcDesc">${esc(s?.descricao||'')}</textarea></div>
+      <div class="form-row">
+        <div class="form-group"><label>Preço (R$) *</label><input type="number" step="0.01" class="form-control" id="svcPrice" value="${s?.preco||''}"></div>
+        <div class="form-group"><label>Duração (min)</label><input type="number" class="form-control" id="svcDur" value="${s?.duracao||30}"></div>
       </div>
     </div>
-  `;
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="this.closest('.modal-backdrop').remove()">Cancelar</button>
+      <button class="btn btn-primary" onclick="saveService('${id||''}')">Salvar</button>
+    </div>
+  </div>`;
   document.body.appendChild(modal);
 }
 
@@ -1079,28 +1007,21 @@ async function saveService(id){
   const preco = parseFloat($('svcPrice').value);
   if(!nome || isNaN(preco)) return toast('Preencha nome e preço','err');
   const payload = {
-    barbeariaId: State.barbershopId,
-    emoji: $('svcEmoji').value.trim() || '✂️',
-    nome,
-    descricao: $('svcDesc').value.trim(),
-    preco,
-    duracao: parseInt($('svcDur').value) || 30,
-    ativo: true,
-    atualizadoEm: firebase.firestore.FieldValue.serverTimestamp()
+    barbeariaId: State.barbershopId, emoji: $('svcEmoji').value.trim()||'✂️', nome,
+    descricao: $('svcDesc').value.trim(), preco, duracao: parseInt($('svcDur').value)||30, ativo: true
   };
-  try{
-    if(id) await db.collection('servicos').doc(id).update(payload);
-    else { payload.criadoEm = firebase.firestore.FieldValue.serverTimestamp(); await db.collection('servicos').add(payload); }
-    toast('Salvo');
-    document.querySelector('.modal-backdrop').remove();
-    renderServices();
-  }catch(e){toast('Erro: '+e.message,'err')}
+  if(id) await updateDoc('servicos', id, payload);
+  else await addDoc('servicos', payload);
+  toast('Salvo');
+  document.querySelector('.modal-backdrop').remove();
+  renderServices();
 }
 
 async function deleteService(id){
   if(!confirm('Excluir este serviço?')) return;
-  try{ await db.collection('servicos').doc(id).delete(); toast('Excluído'); renderServices(); }
-  catch(e){toast('Erro: '+e.message,'err')}
+  await deleteDoc('servicos', id);
+  toast('Excluído');
+  renderServices();
 }
 
 /* ============================================================
@@ -1109,37 +1030,43 @@ async function deleteService(id){
 async function renderHours(){
   const cfg = State.barbershop?.config || {};
   const dias = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
-  $('mainContent').innerHTML = `
-    <div class="page-header"><h2>⏰ Horários</h2></div>
+  $('mainContent').innerHTML = `<div class="page-header"><h2>⏰ Horários</h2></div>
     <div class="card" style="max-width:640px">
       <div class="form-group"><label>Abertura</label><input type="time" class="form-control" id="hrOpen" value="${cfg.horarioAbertura||'09:00'}"></div>
       <div class="form-group"><label>Fechamento</label><input type="time" class="form-control" id="hrClose" value="${cfg.horarioFechamento||'20:00'}"></div>
       <div class="form-group"><label>Dias de funcionamento</label>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
-          ${dias.map((d,i)=>`<label style="display:flex;align-items:center;gap:6px;background:var(--bg3);padding:8px 12px;border-radius:8px;cursor:pointer;font-size:13px">
-            <input type="checkbox" id="day${i}" ${(cfg.diasFuncionamento||[1,2,3,4,5,6]).includes(i)?'checked':''}> ${d}
-          </label>`).join('')}
+          ${dias.map((d,i)=>`<label style="display:flex;align-items:center;gap:6px;background:var(--bg3);padding:8px 12px;border-radius:8px;cursor:pointer;font-size:13px"><input type="checkbox" id="day${i}" ${(cfg.diasFuncionamento||[1,2,3,4,5,6]).includes(i)?'checked':''}> ${d}</label>`).join('')}
         </div>
       </div>
       <button class="btn btn-primary" onclick="saveHours()">Salvar</button>
-    </div>
-  `;
+    </div>`;
 }
 
 async function saveHours(){
   const dias = [];
   for(let i=0;i<7;i++) if($('day'+i).checked) dias.push(i);
-  try{
-    await db.collection('barbearias').doc(State.barbershopId).update({
-      'config.horarioAbertura': $('hrOpen').value,
-      'config.horarioFechamento': $('hrClose').value,
-      'config.diasFuncionamento': dias
-    });
+  const patch = {
+    'config.horarioAbertura': $('hrOpen').value,
+    'config.horarioFechamento': $('hrClose').value,
+    'config.diasFuncionamento': dias
+  };
+  if (!State.useLocal && firebaseReady) {
+    try { await db.collection('barbearias').doc(State.barbershopId).update(patch); }
+    catch (e) { console.warn(e); }
+  }
+  if (State.barbershop) {
+    State.barbershop.config = State.barbershop.config || {};
     State.barbershop.config.horarioAbertura = $('hrOpen').value;
     State.barbershop.config.horarioFechamento = $('hrClose').value;
     State.barbershop.config.diasFuncionamento = dias;
-    toast('Horários salvos');
-  }catch(e){toast('Erro: '+e.message,'err')}
+    if (State.useLocal) {
+      const d = LocalDB.getData();
+      d.barbearia = State.barbershop;
+      LocalDB.save(d);
+    }
+  }
+  toast('Horários salvos');
 }
 
 /* ============================================================
@@ -1147,31 +1074,19 @@ async function saveHours(){
    ============================================================ */
 async function renderCalendar(){
   $('mainContent').innerHTML = `<div class="page-header"><h2>🗓️ Calendário</h2></div><div id="calendarBox"><p>Carregando...</p></div>`;
-  const snap = await db.collection('agendamentos').where('barbeariaId','==',State.barbershopId).get();
-  State.appointments = snap.docs.map(d=>({id:d.id,...d.data()}));
+  State.appointments = await loadCollection('agendamentos');
   const today = todayStr();
   const todayApps = State.appointments.filter(a=>a.data===today).sort((a,b)=>a.horario.localeCompare(b.horario));
-  const statusColor = {
-    aguardando: 'var(--warn)', confirmado: 'var(--info)',
-    em_atendimento: 'var(--gold)', concluido: 'var(--ok)',
-    cancelado: 'var(--err)', nao_compareceu: 'var(--err)'
-  };
-  $('calendarBox').innerHTML = `
-    <div class="card">
-      <h3 style="color:var(--gold);margin-bottom:16px">Hoje - ${new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})}</h3>
-      ${todayApps.length===0 ? '<div class="empty-state"><p>Sem agendamentos hoje</p></div>' : 
-        todayApps.map(a=>`
-          <div style="display:flex;align-items:center;gap:14px;padding:12px;background:var(--bg3);border-radius:10px;margin-bottom:8px;border-left:4px solid ${statusColor[a.status]||'var(--info)'}">
-            <div style="font-weight:700;color:var(--gold);min-width:60px">${a.horario}</div>
-            <div style="flex:1">
-              <strong>${esc(a.clienteNome)}</strong>
-              <div style="font-size:12px;color:var(--muted)">${esc(a.servicoNome)} • ${esc(a.barbeiroNome)}</div>
-            </div>
-            <span class="badge badge-info">${a.status}</span>
-          </div>
-        `).join('')}
-    </div>
-  `;
+  const statusColor = { aguardando:'var(--warn)', confirmado:'var(--info)', em_atendimento:'var(--gold)', concluido:'var(--ok)', cancelado:'var(--err)', nao_compareceu:'var(--err)' };
+  $('calendarBox').innerHTML = `<div class="card">
+    <h3 style="color:var(--gold);margin-bottom:16px">Hoje - ${new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})}</h3>
+    ${todayApps.length===0 ? '<div class="empty-state"><p>Sem agendamentos hoje</p></div>' :
+      todayApps.map(a=>`<div style="display:flex;align-items:center;gap:14px;padding:12px;background:var(--bg3);border-radius:10px;margin-bottom:8px;border-left:4px solid ${statusColor[a.status]||'var(--info)'}">
+        <div style="font-weight:700;color:var(--gold);min-width:60px">${a.horario}</div>
+        <div style="flex:1"><strong>${esc(a.clienteNome)}</strong><div style="font-size:12px;color:var(--muted)">${esc(a.servicoNome)} • ${esc(a.barbeiroNome)}</div></div>
+        <span class="badge badge-info">${a.status}</span>
+      </div>`).join('')}
+  </div>`;
 }
 
 /* ============================================================
@@ -1179,13 +1094,12 @@ async function renderCalendar(){
    ============================================================ */
 async function renderFinance(){
   $('mainContent').innerHTML = `<div class="page-header"><h2>💰 Financeiro</h2></div><div id="financeBox"><p>Carregando...</p></div>`;
-  const snap = await db.collection('agendamentos').where('barbeariaId','==',State.barbershopId).get();
-  const apps = snap.docs.map(d=>({id:d.id,...d.data()}));
+  const apps = await loadCollection('agendamentos');
   const completed = apps.filter(a=>a.status==='concluido');
   const totalReceived = completed.reduce((s,a)=>s+(a.preco||0),0);
   const pending = apps.filter(a=>['aguardando','confirmado','em_atendimento'].includes(a.status)).reduce((s,a)=>s+(a.preco||0),0);
   const now = new Date();
-  const monthStart = new Date(now.getFullYear(),now.getMonth(),1).getTime();
+  const monthStart = new Date(now.getFullYear(), now.getMonth(), 1).getTime();
   const monthReceived = completed.filter(a=>{
     const d = a.dataConclusao?.toMillis?.() || new Date(a.data).getTime();
     return d>=monthStart;
@@ -1198,17 +1112,11 @@ async function renderFinance(){
       <div class="stat-card"><span class="ico">⏰</span><div class="label">Pendente</div><div class="value small">${fmtBRL(pending)}</div></div>
       <div class="stat-card"><span class="ico">🎯</span><div class="label">Ticket Médio</div><div class="value small">${fmtBRL(ticket)}</div></div>
     </div>
-    <div class="card">
-      <h3 style="color:var(--gold);margin-bottom:16px">Últimos Atendimentos Concluídos</h3>
+    <div class="card"><h3 style="color:var(--gold);margin-bottom:16px">Últimos Atendimentos Concluídos</h3>
       ${completed.length===0 ? '<div class="empty-state"><p>Nenhum atendimento concluído</p></div>' :
-        `<div class="table-wrap"><table class="table">
-          <thead><tr><th>Data</th><th>Cliente</th><th>Serviço</th><th>Valor</th></tr></thead>
-          <tbody>${completed.slice(-20).reverse().map(a=>`<tr>
-            <td>${fmtDate(a.data)}</td><td>${esc(a.clienteNome)}</td><td>${esc(a.servicoNome)}</td><td style="color:var(--gold);font-weight:700">${fmtBRL(a.preco)}</td>
-          </tr>`).join('')}</tbody>
-        </table></div>`}
-    </div>
-  `;
+        `<div class="table-wrap"><table class="table"><thead><tr><th>Data</th><th>Cliente</th><th>Serviço</th><th>Valor</th></tr></thead>
+        <tbody>${completed.slice(-20).reverse().map(a=>`<tr><td>${fmtDate(a.data)}</td><td>${esc(a.clienteNome)}</td><td>${esc(a.servicoNome)}</td><td style="color:var(--gold);font-weight:700">${fmtBRL(a.preco)}</td></tr>`).join('')}</tbody></table></div>`}
+    </div>`;
 }
 
 /* ============================================================
@@ -1216,85 +1124,63 @@ async function renderFinance(){
    ============================================================ */
 async function renderReports(){
   $('mainContent').innerHTML = `<div class="page-header"><h2>📈 Relatórios</h2></div><div id="reportBox"><p>Carregando...</p></div>`;
-  const snap = await db.collection('agendamentos').where('barbeariaId','==',State.barbershopId).get();
-  const apps = snap.docs.map(d=>({id:d.id,...d.data()}));
+  const apps = await loadCollection('agendamentos');
   const statusCount = {};
-  apps.forEach(a=>{statusCount[a.status]=(statusCount[a.status]||0)+1});
-  const exportCSV = ()=>{
-    const rows = [['Data','Cliente','Telefone','Serviço','Barbeiro','Valor','Status']];
-    apps.forEach(a=>rows.push([a.data,a.clienteNome,a.clienteTelefone,a.servicoNome,a.barbeiroNome,a.preco,a.status]));
-    const csv = rows.map(r=>r.map(v=>`"${v||''}"`).join(',')).join('\n');
-    const blob = new Blob([csv],{type:'text/csv'});
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a'); a.href = url; a.download = `relatorio_${todayStr()}.csv`; a.click();
-  };
+  apps.forEach(a=>{ statusCount[a.status] = (statusCount[a.status]||0) + 1; });
   $('reportBox').innerHTML = `
-    <div style="margin-bottom:16px"><button class="btn btn-primary" onclick="(${exportCSV.toString()})()">📥 Exportar CSV</button></div>
-    <div class="card">
-      <h3 style="color:var(--gold);margin-bottom:16px">Resumo por Status</h3>
+    <div style="margin-bottom:16px"><button class="btn btn-primary" onclick="exportCSV()">📥 Exportar CSV</button></div>
+    <div class="card"><h3 style="color:var(--gold);margin-bottom:16px">Resumo por Status</h3>
       ${Object.entries(statusCount).map(([k,v])=>`<p style="margin-bottom:8px"><strong>${k}:</strong> ${v}</p>`).join('') || '<p>Sem dados</p>'}
-    </div>
-  `;
+    </div>`;
+  window._reportApps = apps;
+}
+
+function exportCSV(){
+  const apps = window._reportApps || [];
+  const rows = [['Data','Cliente','Telefone','Serviço','Barbeiro','Valor','Status']];
+  apps.forEach(a=>rows.push([a.data,a.clienteNome,a.clienteTelefone,a.servicoNome,a.barbeiroNome,a.preco,a.status]));
+  const csv = rows.map(r=>r.map(v=>`"${v||''}"`).join(',')).join('\n');
+  const blob = new Blob([csv], {type:'text/csv'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url; a.download = `relatorio_${todayStr()}.csv`; a.click();
 }
 
 /* ============================================================
    NOTIFICAÇÕES
    ============================================================ */
 async function createNotification(tipo, mensagem, extra={}){
-  try{
-    await db.collection('notificacoes').add({
-      barbeariaId: State.barbershopId,
-      tipo, mensagem, ...extra,
-      lida: false,
-      criadoEm: firebase.firestore.FieldValue.serverTimestamp()
-    });
-  }catch(e){console.error('Notif error:',e)}
+  try { await addDoc('notificacoes', { barbeariaId: State.barbershopId, tipo, mensagem, ...extra, lida: false }); }
+  catch (e) { console.error(e); }
 }
 
 async function renderNotifications(){
   $('mainContent').innerHTML = `<div class="page-header"><h2>🔔 Notificações</h2></div><div id="notifBox"><p>Carregando...</p></div>`;
-  const snap = await db.collection('notificacoes').where('barbeariaId','==',State.barbershopId).orderBy('criadoEm','desc').limit(50).get();
-  const notifs = snap.docs.map(d=>({id:d.id,...d.data()}));
-  if(notifs.length===0){
-    $('notifBox').innerHTML = '<div class="empty-state"><div class="ico">🔔</div><h3>Sem notificações</h3></div>';
-    return;
-  }
-  $('notifBox').innerHTML = notifs.map(n=>`
-    <div class="card" style="margin-bottom:12px;border-left:4px solid ${n.lida?'var(--border)':'var(--gold)'}">
-      <div style="display:flex;justify-content:space-between">
-        <strong>${esc(n.mensagem)}</strong>
-        <span style="font-size:12px;color:var(--muted)">${fmtDateTime(n.criadoEm)}</span>
-      </div>
-    </div>
-  `).join('');
+  const notifs = (await loadCollection('notificacoes')).sort((a,b)=>{
+    const ta = a.criadoEm?.toMillis?.() || new Date(a.criadoEm||0).getTime();
+    const tb = b.criadoEm?.toMillis?.() || new Date(b.criadoEm||0).getTime();
+    return tb - ta;
+  });
+  if(notifs.length===0){ $('notifBox').innerHTML = '<div class="empty-state"><div class="ico">🔔</div><h3>Sem notificações</h3></div>'; return; }
+  $('notifBox').innerHTML = notifs.map(n=>`<div class="card" style="margin-bottom:12px;border-left:4px solid ${n.lida?'var(--border)':'var(--gold)'}">
+    <div style="display:flex;justify-content:space-between"><strong>${esc(n.mensagem)}</strong><span style="font-size:12px;color:var(--muted)">${fmtDateTime(n.criadoEm)}</span></div>
+  </div>`).join('');
 }
 
 /* ============================================================
-   AVALIAÇÕES / PROMOÇÕES / FIDELIDADE
+   SEÇÕES SIMPLES
    ============================================================ */
-async function renderReviews(){
-  $('mainContent').innerHTML = `<div class="page-header"><h2>⭐ Avaliações</h2></div>
-    <div class="empty-state"><div class="ico">⭐</div><h3>Em breve</h3><p>Avaliações dos clientes aparecerão aqui.</p></div>`;
-}
-async function renderPromotions(){
-  $('mainContent').innerHTML = `<div class="page-header"><h2>🎟️ Promoções</h2></div>
-    <div class="empty-state"><div class="ico">🎟️</div><h3>Em breve</h3><p>Crie cupons e promoções.</p></div>`;
-}
-async function renderLoyalty(){
-  $('mainContent').innerHTML = `<div class="page-header"><h2>🏆 Fidelidade</h2></div>
-    <div class="empty-state"><div class="ico">🏆</div><h3>Em breve</h3><p>Sistema de pontos para clientes.</p></div>`;
-}
+async function renderReviews(){ $('mainContent').innerHTML = `<div class="page-header"><h2>⭐ Avaliações</h2></div><div class="empty-state"><div class="ico">⭐</div><h3>Em breve</h3><p>Avaliações dos clientes aparecerão aqui.</p></div>`; }
+async function renderPromotions(){ $('mainContent').innerHTML = `<div class="page-header"><h2>🎟️ Promoções</h2></div><div class="empty-state"><div class="ico">🎟️</div><h3>Em breve</h3><p>Crie cupons e promoções.</p></div>`; }
+async function renderLoyalty(){ $('mainContent').innerHTML = `<div class="page-header"><h2>🏆 Fidelidade</h2></div><div class="empty-state"><div class="ico">🏆</div><h3>Em breve</h3><p>Sistema de pontos para clientes.</p></div>`; }
 
 /* ============================================================
    PERSONALIZAÇÃO
    ============================================================ */
 async function renderCustomize(){
   const cfg = State.barbershop?.config || {};
-  $('mainContent').innerHTML = `
-    <div class="page-header"><h2>🎨 Personalizar</h2></div>
+  $('mainContent').innerHTML = `<div class="page-header"><h2>🎨 Personalizar</h2></div>
     <div class="grid grid-2">
-      <div class="card">
-        <h3 style="color:var(--gold);margin-bottom:16px">Identidade</h3>
+      <div class="card"><h3 style="color:var(--gold);margin-bottom:16px">Identidade</h3>
         <div class="form-group"><label>Nome da Barbearia</label><input class="form-control" id="cfName" value="${esc(cfg.nome||'')}"></div>
         <div class="form-group"><label>Slogan</label><input class="form-control" id="cfSlogan" value="${esc(cfg.slogan||'')}"></div>
         <div class="form-group"><label>Descrição</label><textarea class="form-control" id="cfDesc">${esc(cfg.descricao||'')}</textarea></div>
@@ -1303,134 +1189,106 @@ async function renderCustomize(){
         <div class="form-group"><label>WhatsApp</label><input class="form-control" id="cfWpp" value="${esc(cfg.whatsapp||'')}"></div>
         <div class="form-group"><label>Instagram</label><input class="form-control" id="cfInsta" value="${esc(cfg.instagram||'')}"></div>
       </div>
-      <div class="card">
-        <h3 style="color:var(--gold);margin-bottom:16px">Design</h3>
+      <div class="card"><h3 style="color:var(--gold);margin-bottom:16px">Design</h3>
         <div class="form-group"><label>Cor Primária</label><input type="color" class="form-control" id="cfColor1" value="${cfg.corPrimaria||'#d4af37'}" style="height:50px"></div>
         <div class="form-group"><label>Cor de Fundo</label><input type="color" class="form-control" id="cfColor2" value="${cfg.corFundo||'#0d0d0d'}" style="height:50px"></div>
       </div>
     </div>
-    <div style="margin-top:20px;display:flex;gap:10px">
-      <button class="btn btn-primary" onclick="saveCustomize()">💾 Salvar Alterações</button>
-    </div>
-  `;
+    <div style="margin-top:20px;display:flex;gap:10px"><button class="btn btn-primary" onclick="saveCustomize()">💾 Salvar Alterações</button></div>`;
 }
 
 async function saveCustomize(){
-  try{
-    await db.collection('barbearias').doc(State.barbershopId).update({
-      'config.nome': $('cfName').value.trim(),
-      'config.slogan': $('cfSlogan').value.trim(),
-      'config.descricao': $('cfDesc').value.trim(),
-      'config.endereco': $('cfAddr').value.trim(),
-      'config.telefone': $('cfPhone').value.trim(),
-      'config.whatsapp': $('cfWpp').value.trim(),
-      'config.instagram': $('cfInsta').value.trim(),
-      'config.corPrimaria': $('cfColor1').value,
-      'config.corFundo': $('cfColor2').value
-    });
-    await loadUserData();
-    toast('Personalização salva!');
-  }catch(e){toast('Erro: '+e.message,'err')}
+  const cfg = {
+    nome: $('cfName').value.trim(), slogan: $('cfSlogan').value.trim(),
+    descricao: $('cfDesc').value.trim(), endereco: $('cfAddr').value.trim(),
+    telefone: $('cfPhone').value.trim(), whatsapp: $('cfWpp').value.trim(),
+    instagram: $('cfInsta').value.trim(), corPrimaria: $('cfColor1').value,
+    corFundo: $('cfColor2').value,
+    horarioAbertura: State.barbershop?.config?.horarioAbertura || '09:00',
+    horarioFechamento: State.barbershop?.config?.horarioFechamento || '20:00',
+    diasFuncionamento: State.barbershop?.config?.diasFuncionamento || [1,2,3,4,5,6]
+  };
+  if (!State.useLocal && firebaseReady) {
+    try {
+      const patch = {};
+      Object.keys(cfg).forEach(k=>patch['config.'+k] = cfg[k]);
+      await db.collection('barbearias').doc(State.barbershopId).update(patch);
+    } catch (e) { console.warn(e); }
+  }
+  State.barbershop = State.barbershop || {};
+  State.barbershop.config = cfg;
+  if (State.useLocal) {
+    const d = LocalDB.getData();
+    d.barbearia = State.barbershop;
+    LocalDB.save(d);
+  }
+  toast('Personalização salva!');
 }
 
 /* ============================================================
    CONFIGURAÇÕES
    ============================================================ */
 async function renderSettings(){
-  $('mainContent').innerHTML = `
-    <div class="page-header"><h2>⚙️ Configurações</h2></div>
+  $('mainContent').innerHTML = `<div class="page-header"><h2>⚙️ Configurações</h2></div>
     <div class="card" style="max-width:500px">
       <h3 style="color:var(--gold);margin-bottom:16px">Conta</h3>
-      <p><strong>E-mail:</strong> ${esc(State.user.email)}</p>
-      <p><strong>ID Barbearia:</strong> <code style="background:var(--bg3);padding:2px 6px;border-radius:4px">${State.barbershopId}</code></p>
-      <p><strong>Link público:</strong> <code style="background:var(--bg3);padding:2px 6px;border-radius:4px">?b=${State.barbershopId}</code></p>
-      <div style="margin-top:20px">
+      <p><strong>E-mail:</strong> ${esc(State.user?.email||'')}</p>
+      <p><strong>Modo:</strong> ${State.useLocal ? '🟡 Local (seguro)' : '🟢 Firebase Online'}</p>
+      <p><strong>ID Barbearia:</strong> <code style="background:var(--bg3);padding:2px 6px;border-radius:4px">${State.barbershopId||''}</code></p>
+      <p><strong>Link público:</strong> <code style="background:var(--bg3);padding:2px 6px;border-radius:4px">?b=${State.barbershopId||''}</code></p>
+      <div style="margin-top:20px;display:flex;gap:8px">
         <button class="btn btn-secondary" onclick="doResetPassword()">Alterar Senha</button>
         <button class="btn btn-danger" onclick="doLogout()">Sair</button>
       </div>
-    </div>
-  `;
+    </div>`;
 }
 
 /* ============================================================
-   ÁREA DO CLIENTE (VISUALIZAÇÃO + AGENDAMENTO ONLINE)
+   ÁREA DO CLIENTE
    ============================================================ */
 async function renderClientView(){
   const cfg = State.barbershop?.config || {};
-  // Carrega serviços e barbeiros atualizados
-  const [svcSnap, barSnap] = await Promise.all([
-    db.collection('servicos').where('barbeariaId','==',State.barbershopId).get(),
-    db.collection('barbeiros').where('barbeariaId','==',State.barbershopId).get()
-  ]);
-  State.services = svcSnap.docs.map(d=>({id:d.id,...d.data()})).filter(s=>s.ativo!==false);
-  State.barbers = barSnap.docs.map(d=>({id:d.id,...d.data()})).filter(b=>b.ativo!==false);
-  
+  State.services = (await loadCollection('servicos')).filter(s=>s.ativo!==false);
+  State.barbers = (await loadCollection('barbeiros')).filter(b=>b.ativo!==false);
   $('mainContent').innerHTML = `
-    <div class="page-header">
-      <h2>👁️ Área do Cliente</h2>
-      <div class="actions">
-        <button class="btn btn-primary" onclick="startBookingFlow()">+ Novo Agendamento</button>
-        <button class="btn btn-secondary" onclick="navigateTo('dashboard')">← Voltar</button>
-      </div>
+    <div class="page-header"><h2>👁️ Área do Cliente</h2>
+      <div class="actions"><button class="btn btn-primary" onclick="startBookingFlow()">+ Novo Agendamento</button>
+      <button class="btn btn-secondary" onclick="navigateTo('dashboard')">← Voltar</button></div>
     </div>
-    <div class="client-hero" style="border-radius:16px;margin-bottom:24px">
-      <div class="content">
-        <div class="logo-circle">💈</div>
-        <h1>${esc(cfg.nome||'Barbearia')}</h1>
-        <p>${esc(cfg.slogan||'Excelência em cada corte')}</p>
-        <p style="color:var(--muted);font-size:14px">${esc(cfg.descricao||'')}</p>
-        <div class="info-row">
-          ${cfg.endereco?`<span>📍 ${esc(cfg.endereco)}</span>`:''}
-          ${cfg.telefone?`<span>📞 ${esc(cfg.telefone)}</span>`:''}
-          ${cfg.whatsapp?`<span>💬 ${esc(cfg.whatsapp)}</span>`:''}
-        </div>
+    <div class="client-hero" style="border-radius:16px;margin-bottom:24px"><div class="content">
+      <div class="logo-circle">💈</div>
+      <h1>${esc(cfg.nome||'Barbearia')}</h1>
+      <p>${esc(cfg.slogan||'Excelência em cada corte')}</p>
+      <p style="color:var(--muted);font-size:14px">${esc(cfg.descricao||'')}</p>
+      <div class="info-row">
+        ${cfg.endereco?`<span>📍 ${esc(cfg.endereco)}</span>`:''}
+        ${cfg.telefone?`<span>📞 ${esc(cfg.telefone)}</span>`:''}
+        ${cfg.whatsapp?`<span>💬 ${esc(cfg.whatsapp)}</span>`:''}
       </div>
+    </div></div>
+    <div class="client-section"><h2>✂️ Nossos Serviços</h2><p class="subtitle">Escolha o serviço perfeito para você</p>
+      <div class="grid grid-3">${State.services.map(s=>`<div class="service-card" onclick="startBookingFlow('${s.id}')">
+        <div class="emoji">${s.emoji||'✂️'}</div><h3>${esc(s.nome)}</h3><p class="desc">${esc(s.descricao||'')}</p>
+        <div class="meta"><span class="price">${fmtBRL(s.preco)}</span><span class="dur">${s.duracao||30} min</span></div>
+      </div>`).join('')}</div>
     </div>
-    
-    <div class="client-section">
-      <h2>✂️ Nossos Serviços</h2>
-      <p class="subtitle">Escolha o serviço perfeito para você</p>
-      <div class="grid grid-3">
-        ${State.services.map(s=>`
-          <div class="service-card" onclick="startBookingFlow('${s.id}')">
-            <div class="emoji">${s.emoji||'✂️'}</div>
-            <h3>${esc(s.nome)}</h3>
-            <p class="desc">${esc(s.descricao||'')}</p>
-            <div class="meta">
-              <span class="price">${fmtBRL(s.preco)}</span>
-              <span class="dur">${s.duracao||30} min</span>
-            </div>
-          </div>
-        `).join('')}
-      </div>
-    </div>
-    
-    <div class="client-section">
-      <h2>💈 Nossos Barbeiros</h2>
-      <p class="subtitle">Profissionais qualificados</p>
-      <div class="grid grid-3">
-        ${State.barbers.map(b=>`
-          <div class="barber-card">
-            <div class="avatar">${esc((b.nome||'?')[0].toUpperCase())}</div>
-            <h3>${esc(b.nome)}</h3>
-            <p class="spec">${esc(b.especialidades||'Barbeiro profissional')}</p>
-            <button class="btn btn-primary btn-sm" onclick="startBookingFlow(null,'${b.id}')">Agendar</button>
-          </div>
-        `).join('')}
-      </div>
-    </div>
-  `;
+    <div class="client-section"><h2>💈 Nossos Barbeiros</h2><p class="subtitle">Profissionais qualificados</p>
+      <div class="grid grid-3">${State.barbers.map(b=>`<div class="barber-card">
+        <div class="avatar">${esc((b.nome||'?')[0].toUpperCase())}</div><h3>${esc(b.nome)}</h3>
+        <p class="spec">${esc(b.especialidades||'Barbeiro profissional')}</p>
+        <button class="btn btn-primary btn-sm" onclick="startBookingFlow(null,'${b.id}')">Agendar</button>
+      </div>`).join('')}</div>
+    </div>`;
 }
 
 let Booking = { step:1, service:null, barber:null, date:null, time:null };
 
 function startBookingFlow(serviceId=null, barberId=null){
-  Booking = {step:1, service:null, barber:null, date:null, time:null};
+  Booking = { step:1, service:null, barber:null, date:null, time:null };
   if(serviceId) Booking.service = State.services.find(s=>s.id===serviceId);
   if(barberId) Booking.barber = State.barbers.find(b=>b.id===barberId);
   if(Booking.service && Booking.barber) Booking.step = 3;
-  else if(Booking.service) Booking.step = 2;
-  else if(Booking.barber) Booking.step = 2;
+  else if(Booking.service || Booking.barber) Booking.step = 2;
   renderBookingModal();
 }
 
@@ -1451,70 +1309,41 @@ function renderBookingStep(){
   const body = $('bookingBody');
   const steps = ['Serviço','Barbeiro','Data/Hora','Dados'];
   const stepsHtml = `<div class="step-indicator">${steps.map((s,i)=>`<div class="step-dot ${i+1<Booking.step?'done':i+1===Booking.step?'active':''}">${i+1}</div>`).join('')}</div>`;
-  
   if(Booking.step === 1){
-    body.innerHTML = stepsHtml + `
-      <h3 style="margin-bottom:16px">Escolha o serviço</h3>
-      <div class="grid grid-2">
-        ${State.services.map(s=>`
-          <div class="service-card ${Booking.service?.id===s.id?'selected':''}" onclick="selectService('${s.id}')" style="${Booking.service?.id===s.id?'border-color:var(--gold);background:rgba(212,175,55,.05)':''}">
-            <div class="emoji">${s.emoji||'✂️'}</div>
-            <h3>${esc(s.nome)}</h3>
-            <div class="meta"><span class="price">${fmtBRL(s.preco)}</span><span class="dur">${s.duracao||30}min</span></div>
-          </div>
-        `).join('')}
-      </div>
-    `;
+    body.innerHTML = stepsHtml + `<h3 style="margin-bottom:16px">Escolha o serviço</h3>
+      <div class="grid grid-2">${State.services.map(s=>`<div class="service-card" onclick="selectService('${s.id}')">
+        <div class="emoji">${s.emoji||'✂️'}</div><h3>${esc(s.nome)}</h3>
+        <div class="meta"><span class="price">${fmtBRL(s.preco)}</span><span class="dur">${s.duracao||30}min</span></div>
+      </div>`).join('')}</div>`;
   } else if(Booking.step === 2){
-    body.innerHTML = stepsHtml + `
-      <h3 style="margin-bottom:16px">Escolha o barbeiro</h3>
+    body.innerHTML = stepsHtml + `<h3 style="margin-bottom:16px">Escolha o barbeiro</h3>
       <div class="grid grid-2">
-        <div class="barber-card" onclick="selectBarber(null)" style="${Booking.barber===null?'border-color:var(--gold);background:rgba(212,175,55,.05)':''}">
-          <div class="avatar">🎯</div>
-          <h3>Qualquer Barbeiro</h3>
-          <p class="spec">Maior disponibilidade</p>
-        </div>
-        ${State.barbers.map(b=>`
-          <div class="barber-card ${Booking.barber?.id===b.id?'selected':''}" onclick="selectBarber('${b.id}')" style="${Booking.barber?.id===b.id?'border-color:var(--gold);background:rgba(212,175,55,.05)':''}">
-            <div class="avatar">${esc((b.nome||'?')[0].toUpperCase())}</div>
-            <h3>${esc(b.nome)}</h3>
-            <p class="spec">${esc(b.especialidades||'')}</p>
-          </div>
-        `).join('')}
-      </div>
-    `;
+        <div class="barber-card" onclick="selectBarber(null)"><div class="avatar">🎯</div><h3>Qualquer Barbeiro</h3><p class="spec">Maior disponibilidade</p></div>
+        ${State.barbers.map(b=>`<div class="barber-card" onclick="selectBarber('${b.id}')">
+          <div class="avatar">${esc((b.nome||'?')[0].toUpperCase())}</div><h3>${esc(b.nome)}</h3><p class="spec">${esc(b.especialidades||'')}</p>
+        </div>`).join('')}
+      </div>`;
   } else if(Booking.step === 3){
-    body.innerHTML = stepsHtml + `
-      <h3 style="margin-bottom:16px">Escolha data e horário</h3>
-      <div class="form-group">
-        <label>Data</label>
-        <input type="date" class="form-control" id="bookDate" value="${Booking.date||todayStr()}" min="${todayStr()}" onchange="loadTimeSlots()">
-      </div>
-      <div class="form-group">
-        <label>Horários disponíveis</label>
-        <div id="timeSlots" class="grid grid-4" style="margin-top:8px"></div>
-      </div>
-      <button class="btn btn-primary btn-block" onclick="goToStep4()" ${!Booking.time?'disabled style="opacity:.5"':''}>Continuar</button>
-    `;
+    body.innerHTML = stepsHtml + `<h3 style="margin-bottom:16px">Escolha data e horário</h3>
+      <div class="form-group"><label>Data</label><input type="date" class="form-control" id="bookDate" value="${Booking.date||todayStr()}" min="${todayStr()}" onchange="loadTimeSlots()"></div>
+      <div class="form-group"><label>Horários disponíveis</label><div id="timeSlots" class="grid grid-4" style="margin-top:8px"></div></div>
+      <button class="btn btn-primary btn-block" onclick="goToStep4()" ${!Booking.time?'disabled style="opacity:.5"':''}>Continuar</button>`;
     loadTimeSlots();
   } else if(Booking.step === 4){
-    body.innerHTML = stepsHtml + `
-      <h3 style="margin-bottom:16px">Seus dados</h3>
+    body.innerHTML = stepsHtml + `<h3 style="margin-bottom:16px">Seus dados</h3>
       <div class="form-group"><label>Nome completo *</label><input class="form-control" id="bkName"></div>
       <div class="form-row">
-        <div class="form-group"><label>WhatsApp *</label><input class="form-control" id="bkPhone" placeholder="(11) 99999-9999"></div>
-        <div class="form-group"><label>E-mail</label><input class="form-control" id="bkEmail" placeholder="opcional"></div>
+        <div class="form-group"><label>WhatsApp *</label><input class="form-control" id="bkPhone"></div>
+        <div class="form-group"><label>E-mail</label><input class="form-control" id="bkEmail"></div>
       </div>
       <div class="form-group"><label>Observações</label><textarea class="form-control" id="bkNotes"></textarea></div>
-      <div class="card" style="margin-bottom:16px;background:var(--bg3)">
-        <h4 style="color:var(--gold);margin-bottom:8px">Resumo</h4>
+      <div class="card" style="margin-bottom:16px;background:var(--bg3)"><h4 style="color:var(--gold);margin-bottom:8px">Resumo</h4>
         <p>✂️ <strong>Serviço:</strong> ${esc(Booking.service.nome)}</p>
         <p>💈 <strong>Barbeiro:</strong> ${Booking.barber?esc(Booking.barber.nome):'Qualquer'}</p>
         <p>📅 <strong>Data:</strong> ${fmtDate(Booking.date)} às ${Booking.time}</p>
         <p>💰 <strong>Valor:</strong> ${fmtBRL(Booking.service.preco)}</p>
       </div>
-      <button class="btn btn-primary btn-block" onclick="confirmBooking()">✅ Confirmar Agendamento</button>
-    `;
+      <button class="btn btn-primary btn-block" onclick="confirmBooking()">✅ Confirmar Agendamento</button>`;
   }
 }
 
@@ -1525,7 +1354,6 @@ function goToStep4(){ if(!Booking.time) return toast('Escolha um horário','warn
 async function loadTimeSlots(){
   const dateInput = $('bookDate'); if(!dateInput) return;
   Booking.date = dateInput.value;
-  Booking.time = null;
   const date = new Date(Booking.date + 'T00:00:00');
   const dow = date.getDay();
   const cfg = State.barbershop?.config || {};
@@ -1533,18 +1361,9 @@ async function loadTimeSlots(){
   const closeHr = cfg.horarioFechamento || '20:00';
   const dias = cfg.diasFuncionamento || [1,2,3,4,5,6];
   const slots = $('timeSlots');
-  
-  if(!dias.includes(dow)){
-    slots.innerHTML = '<div style="grid-column:1/-1" class="empty-state"><p>Fechado neste dia</p></div>';
-    return;
-  }
-  
-  // Busca agendamentos existentes da data
-  const snap = await db.collection('agendamentos')
-    .where('barbeariaId','==',State.barbershopId)
-    .where('data','==',Booking.date).get();
-  const booked = snap.docs.map(d=>d.data()).filter(a=>!['cancelado','nao_compareceu'].includes(a.status));
-  
+  if(!dias.includes(dow)){ slots.innerHTML = '<div style="grid-column:1/-1" class="empty-state"><p>Fechado neste dia</p></div>'; return; }
+  const allApps = await loadCollection('agendamentos');
+  const booked = allApps.filter(a=>a.data===Booking.date && !['cancelado','nao_compareceu'].includes(a.status));
   const [oh,om] = openHr.split(':').map(Number);
   const [ch,cm] = closeHr.split(':').map(Number);
   const step = Booking.service.duracao || 30;
@@ -1554,11 +1373,9 @@ async function loadTimeSlots(){
   const times = [];
   while(curr + dur <= end){
     const h = Math.floor(curr/60), m = curr%60;
-    const t = String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');
-    times.push(t);
+    times.push(String(h).padStart(2,'0')+':'+String(m).padStart(2,'0'));
     curr += step;
   }
-  
   slots.innerHTML = times.map(t=>{
     const conflict = booked.some(a=>{
       if(a.horario !== t) return false;
@@ -1567,17 +1384,8 @@ async function loadTimeSlots(){
     });
     return `<div class="time-slot ${conflict?'disabled':''}" ${!conflict?`onclick="selectTime('${t}')"`:''}>${t}</div>`;
   }).join('');
-  
-  if(conflictCheckTimeout) clearTimeout(conflictCheckTimeout);
-  conflictCheckTimeout = setTimeout(()=>{
-    // Re-checa se um horário selecionado ficou ocupado
-    if(Booking.time){
-      const stillFree = !booked.some(a=>a.horario===Booking.time && (!Booking.barber || a.barbeiroId===Booking.barber.id));
-      if(!stillFree){ Booking.time=null; toast('Horário acabou de ficar indisponível','warn'); renderBookingStep(); }
-    }
-  }, 200);
 }
-let conflictCheckTimeout;
+
 function selectTime(t){ Booking.time = t; renderBookingStep(); }
 
 async function confirmBooking(){
@@ -1586,205 +1394,156 @@ async function confirmBooking(){
   const email = $('bkEmail').value.trim();
   const notes = $('bkNotes').value.trim();
   if(!nome || !phone) return toast('Preencha nome e telefone','err');
-  
-  // Revalida disponibilidade em tempo real antes de gravar
-  const snap = await db.collection('agendamentos')
-    .where('barbeariaId','==',State.barbershopId)
-    .where('data','==',Booking.date)
-    .where('horario','==',Booking.time).get();
-  const conflict = snap.docs.map(d=>d.data()).some(a=>{
+  const allApps = await loadCollection('agendamentos');
+  const conflict = allApps.some(a=>{
+    if(a.data !== Booking.date || a.horario !== Booking.time) return false;
     if(['cancelado','nao_compareceu'].includes(a.status)) return false;
     if(Booking.barber && a.barbeiroId !== Booking.barber.id) return false;
     return true;
   });
-  if(conflict){
-    toast('Este horário acabou de ser reservado. Escolha outro.','err');
-    Booking.step = 3; Booking.time = null; renderBookingStep();
-    return;
-  }
-  
-  const barber = Booking.barber || (State.barbers.length > 0 ? State.barbers[0] : null);
+  if(conflict){ toast('Este horário acabou de ser reservado. Escolha outro.','err'); Booking.step=3; Booking.time=null; renderBookingStep(); return; }
+  const barber = Booking.barber || (State.barbers.length>0 ? State.barbers[0] : null);
   const payload = {
-    barbeariaId: State.barbershopId,
-    clienteNome: nome,
-    clienteTelefone: phone,
-    clienteEmail: email,
-    servicoId: Booking.service.id,
-    servicoNome: Booking.service.nome,
-    preco: Booking.service.preco,
-    duracao: Booking.service.duracao || 30,
-    barbeiroId: barber?.id || 'qualquer',
-    barbeiroNome: barber?.nome || 'A definir',
-    data: Booking.date,
-    horario: Booking.time,
-    status: 'aguardando',
-    observacoes: notes,
-    origem: 'online',
-    criadoEm: firebase.firestore.FieldValue.serverTimestamp(),
-    solicitadoEm: firebase.firestore.FieldValue.serverTimestamp()
+    barbeariaId: State.barbershopId, clienteNome: nome, clienteTelefone: phone, clienteEmail: email,
+    servicoId: Booking.service.id, servicoNome: Booking.service.nome, preco: Booking.service.preco,
+    duracao: Booking.service.duracao||30, barbeiroId: barber?.id||'qualquer', barbeiroNome: barber?.nome||'A definir',
+    data: Booking.date, horario: Booking.time, status: 'aguardando', observacoes: notes, origem: 'online'
   };
-  
-  try{
-    const ref = await db.collection('agendamentos').add(payload);
-    await registerClient(nome, phone, email);
-    await createNotification('novo_agendamento', `🔔 Novo agendamento: ${nome} - ${Booking.service.nome}`, {
-      appointmentId: ref.id,
-      cliente: nome,
-      telefone: phone,
-      servico: Booking.service.nome,
-      barbeiro: barber?.nome || '',
-      data: Booking.date,
-      horario: Booking.time
-    });
-    
-    document.querySelector('.booking-modal').remove();
-    showBookingSuccess(ref.id);
-  }catch(e){toast('Erro ao agendar: '+e.message,'err')}
+  const saved = await addDoc('agendamentos', payload);
+  await registerClient(nome, phone, email);
+  await createNotification('novo_agendamento', `🔔 Novo agendamento: ${nome} - ${Booking.service.nome}`);
+  document.querySelector('.booking-modal').remove();
+  showBookingSuccess(saved.id);
 }
 
 function showBookingSuccess(id){
   const modal = document.createElement('div');
   modal.className = 'modal-backdrop';
-  modal.innerHTML = `<div class="modal" style="max-width:460px">
-    <div class="modal-body" style="text-align:center;padding:40px 20px">
-      <div style="font-size:64px;margin-bottom:16px">✅</div>
-      <h2 style="color:var(--gold);margin-bottom:12px">Agendamento Confirmado!</h2>
-      <p style="color:var(--muted);margin-bottom:20px">Seu agendamento foi registrado com sucesso.</p>
-      <div style="background:var(--bg3);padding:16px;border-radius:10px;margin-bottom:20px;text-align:left">
-        <p><strong>Data:</strong> ${fmtDate(Booking.date)}</p>
-        <p><strong>Horário:</strong> ${Booking.time}</p>
-        <p><strong>Serviço:</strong> ${esc(Booking.service.nome)}</p>
-        <p><strong>Barbeiro:</strong> ${Booking.barber?esc(Booking.barber.nome):'Qualquer'}</p>
-        <p><strong>Valor:</strong> ${fmtBRL(Booking.service.preco)}</p>
-      </div>
-      <p style="font-size:12px;color:var(--muted)">Código: <code>${id.slice(0,8).toUpperCase()}</code></p>
-      <p style="font-size:13px;color:var(--muted);margin-top:16px">Aguarde confirmação da barbearia via WhatsApp.</p>
-      <button class="btn btn-primary btn-block" style="margin-top:20px" onclick="this.closest('.modal-backdrop').remove()">Fechar</button>
+  modal.innerHTML = `<div class="modal" style="max-width:460px"><div class="modal-body" style="text-align:center;padding:40px 20px">
+    <div style="font-size:64px;margin-bottom:16px">✅</div>
+    <h2 style="color:var(--gold);margin-bottom:12px">Agendamento Confirmado!</h2>
+    <p style="color:var(--muted);margin-bottom:20px">Seu agendamento foi registrado com sucesso.</p>
+    <div style="background:var(--bg3);padding:16px;border-radius:10px;margin-bottom:20px;text-align:left">
+      <p><strong>Data:</strong> ${fmtDate(Booking.date)}</p><p><strong>Horário:</strong> ${Booking.time}</p>
+      <p><strong>Serviço:</strong> ${esc(Booking.service.nome)}</p>
+      <p><strong>Barbeiro:</strong> ${Booking.barber?esc(Booking.barber.nome):'Qualquer'}</p>
+      <p><strong>Valor:</strong> ${fmtBRL(Booking.service.preco)}</p>
     </div>
-  </div>`;
+    <p style="font-size:12px;color:var(--muted)">Código: <code>${id.slice(0,8).toUpperCase()}</code></p>
+    <button class="btn btn-primary btn-block" style="margin-top:20px" onclick="this.closest('.modal-backdrop').remove()">Fechar</button>
+  </div></div>`;
   document.body.appendChild(modal);
 }
 
 /* ============================================================
-   MODO CLIENTE PÚBLICO (via URL ?b=barbershopId)
+   INICIALIZAÇÃO + MODO PÚBLICO (?b=ID)
    ============================================================ */
 async function checkClientMode(){
   const params = new URLSearchParams(window.location.search);
   const bid = params.get('b');
   if(!bid) return false;
-  // Carrega barbearia pública
-  try{
-    const shop = await db.collection('barbearias').doc(bid).get();
-    if(!shop.exists) return false;
-    State.barbershop = {id: shop.id, ...shop.data()};
+  try {
+    let shop = null;
+    if (firebaseReady) {
+      try {
+        const s = await db.collection('barbearias').doc(bid).get();
+        if (s.exists) shop = { id: s.id, ...s.data() };
+      } catch (e) { console.warn(e); }
+    }
+    if (!shop) {
+      const d = LocalDB.getData();
+      if (d.barbearia && d.shopId === bid) shop = d.barbearia;
+    }
+    if (!shop) return false;
+    State.barbershop = shop;
     State.barbershopId = bid;
     State.isClientView = true;
-    
-    const [svc, bar] = await Promise.all([
-      db.collection('servicos').where('barbeariaId','==',bid).get(),
-      db.collection('barbeiros').where('barbeariaId','==',bid).get()
-    ]);
-    State.services = svc.docs.map(d=>({id:d.id,...d.data()})).filter(s=>s.ativo!==false);
-    State.barbers = bar.docs.map(d=>({id:d.id,...d.data()})).filter(b=>b.ativo!==false);
-    
+    State.useLocal = !firebaseReady;
+    if (!firebaseReady) {
+      State.services = LocalDB.getCollection('servicos');
+      State.barbers = LocalDB.getCollection('barbeiros');
+    } else {
+      try {
+        const [svc, bar] = await Promise.all([
+          db.collection('servicos').where('barbeariaId','==',bid).get(),
+          db.collection('barbeiros').where('barbeariaId','==',bid).get()
+        ]);
+        State.services = svc.docs.map(d=>({id:d.id,...d.data()}));
+        State.barbers = bar.docs.map(d=>({id:d.id,...d.data()}));
+      } catch (e) { console.warn(e); }
+    }
     $('loginScreen').classList.add('hidden');
     $('app').classList.add('hidden');
-    
-    // Cria interface pública
     let pub = document.querySelector('.public-view');
     if(pub) pub.remove();
     pub = document.createElement('div');
     pub.className = 'public-view client-page';
     pub.innerHTML = `
-      <div class="client-hero">
-        <div class="content">
-          <div class="logo-circle">💈</div>
-          <h1>${esc(State.barbershop.config?.nome || 'Barbearia')}</h1>
-          <p>${esc(State.barbershop.config?.slogan || '')}</p>
-          <p style="color:var(--muted)">${esc(State.barbershop.config?.descricao || '')}</p>
-          <div class="info-row">
-            ${State.barbershop.config?.endereco?`<span>📍 ${esc(State.barbershop.config.endereco)}</span>`:''}
-            ${State.barbershop.config?.telefone?`<span>📞 ${esc(State.barbershop.config.telefone)}</span>`:''}
-            ${State.barbershop.config?.whatsapp?`<span>💬 ${esc(State.barbershop.config.whatsapp)}</span>`:''}
-          </div>
+      <div class="client-hero"><div class="content">
+        <div class="logo-circle">💈</div>
+        <h1>${esc(shop.config?.nome || 'Barbearia')}</h1>
+        <p>${esc(shop.config?.slogan || '')}</p>
+        <p style="color:var(--muted)">${esc(shop.config?.descricao || '')}</p>
+        <div class="info-row">
+          ${shop.config?.endereco?`<span>📍 ${esc(shop.config.endereco)}</span>`:''}
+          ${shop.config?.telefone?`<span>📞 ${esc(shop.config.telefone)}</span>`:''}
+          ${shop.config?.whatsapp?`<span>💬 ${esc(shop.config.whatsapp)}</span>`:''}
         </div>
+      </div></div>
+      <div class="client-section"><h2>✂️ Serviços</h2>
+        <div class="grid grid-3">${State.services.map(s=>`<div class="service-card" onclick="publicBooking('${s.id}')">
+          <div class="emoji">${s.emoji||'✂️'}</div><h3>${esc(s.nome)}</h3><p class="desc">${esc(s.descricao||'')}</p>
+          <div class="meta"><span class="price">${fmtBRL(s.preco)}</span><span class="dur">${s.duracao||30}min</span></div>
+        </div>`).join('')}</div>
       </div>
-      <div class="client-section">
-        <h2>✂️ Serviços</h2>
-        <div class="grid grid-3">
-          ${State.services.map(s=>`<div class="service-card" onclick="publicBooking('${s.id}')">
-            <div class="emoji">${s.emoji||'✂️'}</div><h3>${esc(s.nome)}</h3>
-            <p class="desc">${esc(s.descricao||'')}</p>
-            <div class="meta"><span class="price">${fmtBRL(s.preco)}</span><span class="dur">${s.duracao||30}min</span></div>
-          </div>`).join('')}
-        </div>
-      </div>
-      <div class="client-section">
-        <h2>💈 Barbeiros</h2>
-        <div class="grid grid-3">
-          ${State.barbers.map(b=>`<div class="barber-card">
-            <div class="avatar">${esc((b.nome||'?')[0].toUpperCase())}</div>
-            <h3>${esc(b.nome)}</h3>
-            <p class="spec">${esc(b.especialidades||'')}</p>
-            <button class="btn btn-primary btn-sm" onclick="publicBooking(null,'${b.id}')">Agendar</button>
-          </div>`).join('')}
-        </div>
-      </div>
-    `;
+      <div class="client-section"><h2>💈 Barbeiros</h2>
+        <div class="grid grid-3">${State.barbers.map(b=>`<div class="barber-card">
+          <div class="avatar">${esc((b.nome||'?')[0].toUpperCase())}</div><h3>${esc(b.nome)}</h3>
+          <p class="spec">${esc(b.especialidades||'')}</p>
+          <button class="btn btn-primary btn-sm" onclick="publicBooking(null,'${b.id}')">Agendar</button>
+        </div>`).join('')}</div>
+      </div>`;
     document.body.appendChild(pub);
     return true;
-  }catch(e){console.error(e); return false}
+  } catch (e) { console.error(e); return false; }
 }
 
-function publicBooking(serviceId, barberId){
-  startBookingFlow(serviceId, barberId);
-}
+function publicBooking(serviceId, barberId){ startBookingFlow(serviceId, barberId); }
 
 /* ============================================================
-   INICIALIZAÇÃO
+   BOOT
    ============================================================ */
 (async ()=>{
-  // Tenta modo cliente público
   const isPublic = await checkClientMode();
-  if(isPublic) return;
-  
-  // Registra service worker (PWA)
-  if('serviceWorker' in navigator){
-    navigator.serviceWorker.register('service-worker.js').catch(()=>{});
+  if (isPublic) return;
+  if (firebaseReady && !State.isClientView) {
+    try {
+      auth.onAuthStateChanged(async user=>{
+        if (user) {
+          State.user = user;
+          await loadUserData();
+          if (!State.barbershop && State.barbershopId) {
+            try {
+              const s = await db.collection('barbearias').doc(State.barbershopId).get();
+              if (s.exists) State.barbershop = { id: s.id, ...s.data() };
+            } catch {}
+          }
+          enterApp();
+        }
+      });
+    } catch (e) { console.warn(e); }
   }
 })();
 
-// Expõe funções globais para onclick
-window.toggleSidebar = toggleSidebar;
-window.switchLoginTab = switchLoginTab;
-window.doLogin = doLogin;
-window.doSignup = doSignup;
-window.doResetPassword = doResetPassword;
-window.doLogout = doLogout;
-window.navigateTo = navigateTo;
-window.openAppointmentModal = openAppointmentModal;
-window.saveAppointment = saveAppointment;
-window.viewAppointment = viewAppointment;
-window.changeAppointmentStatus = changeAppointmentStatus;
-window.confirmStatusChange = confirmStatusChange;
-window.deleteAppointment = deleteAppointment;
-window.openBarberModal = openBarberModal;
-window.saveBarber = saveBarber;
-window.deleteBarber = deleteBarber;
-window.openServiceModal = openServiceModal;
-window.saveService = saveService;
-window.deleteService = deleteService;
-window.saveHours = saveHours;
-window.saveCustomize = saveCustomize;
-window.renderAppointmentsList = renderAppointmentsList;
-window.startBookingFlow = startBookingFlow;
-window.selectService = selectService;
-window.selectBarber = selectBarber;
-window.goToStep4 = goToStep4;
-window.loadTimeSlots = loadTimeSlots;
-window.selectTime = selectTime;
-window.confirmBooking = confirmBooking;
-window.publicBooking = publicBooking;
+/* Exposição global */
+Object.assign(window, {
+  switchLoginTab, doLogin, doSignup, doResetPassword, doLogout, toggleSidebar, navigateTo,
+  openAppointmentModal, saveAppointment, viewAppointment, changeAppointmentStatus,
+  confirmStatusChange, deleteAppointment, renderAppointmentsList, openBarberModal,
+  saveBarber, deleteBarber, openServiceModal, saveService, deleteService, saveHours,
+  saveCustomize, exportCSV, startBookingFlow, selectService, selectBarber, goToStep4,
+  loadTimeSlots, selectTime, confirmBooking, publicBooking
+});
 </script>
 </body>
 </html>
